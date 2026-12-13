@@ -1,0 +1,7 @@
+{
+ "id": "compact-car-roadload",
+ "name": "Resistenza al moto di un'utilitaria generica",
+ "values": {
+  "road_load": {"v": {"F0_N": 130, "F2_N_per_ms2": 0.396}, "band": "D", "src": [], "note": "F = F0 + F2·v² (v in m/s), usata per i punti di funzionamento della mappa di rendimento nel video 01"}
+ }
+}

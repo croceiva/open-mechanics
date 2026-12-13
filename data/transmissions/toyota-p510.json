@@ -1,0 +1,8 @@
+{
+ "id": "toyota-p510",
+ "name": "Transaxle Toyota P510 (Yaris Hybrid 2012-2019, Aqua)",
+ "values": {
+  "architecture": {"v": "come P410: ripartitore epicicloidale + riduttore di MG2", "band": "B", "src": []}
+ },
+ "missing": "Numeri di denti non in fonti aperte (SAE 2012-01-0623 è a pagamento, non letta). Nei contenuti si usano i numeri della P410 dichiarandolo."
+}

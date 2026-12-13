@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-mechanics · ispezione componente</title>
+<style>
+:root{color-scheme:dark;--bg:#050C18;--ink:#E6F2FF;--mute:#8FA5BE;--az:#4FC3FF}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 ui-monospace,"JetBrains Mono",monospace}
+body{background-image:radial-gradient(ellipse at 50% 45%,#0C2140 0%,#050C18 72%)}
+#cv{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;left:16px;top:12px;max-width:44ch;pointer-events:none}
+#hud b{color:var(--az);font-weight:500}
+#hud .m{color:var(--mute)}
+#ctl{position:fixed;right:16px;top:12px;display:flex;gap:12px;align-items:center}
+#ctl label{display:flex;gap:6px;align-items:center;color:var(--mute)}
+body.clean #hud,body.clean #ctl{display:none}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud"><b id="nm">…</b><div class="m" id="sub"></div></div>
+<div id="ctl">
+  <label>esploso <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
+  <label><input id="pt" type="checkbox"> porte</label>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="om-loader.js"></script>
+<script src="om-style.js"></script>
+<script>
+// Uso: inspect.html?src=../build/components/piston.glb[&clean=1][&az=35&el=20&zoom=1]
+// Legge accanto il manifesto <src senza .glb>.json (porte, gruppi di colore, fonti).
+const q = new URLSearchParams(location.search);
+if (q.get('clean')) document.body.classList.add('clean');
+const src = q.get('src') || '../build/components/piston.glb';
+const cv = document.getElementById('cv');
+const { R, S, cam } = OM.scene(cv, { preserve: true });
+const ctl = new THREE.OrbitControls(cam, cv); ctl.enableDamping = true;
+const M = OM.materials();
+const root = new THREE.Group(); S.add(root);
+const portsG = new THREE.Group(); portsG.visible = false; S.add(portsG);
+let items = [], radius = 100, center = new THREE.Vector3();
+window.INSPECT = { ready: false };
+
+function resize() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+function view(az, el, zoom) {
+  const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el), d = radius * 2.9 / (zoom || 1);
+  cam.position.set(center.x + d * Math.cos(e) * Math.sin(a), center.y + d * Math.sin(e), center.z + d * Math.cos(e) * Math.cos(a));
+  ctl.target.copy(center); ctl.update();
+}
+INSPECT.view = view;
+
+function explode(f) {
+  // ogni oggetto si allontana dal centro lungo la direzione del proprio baricentro
+  items.forEach(it => it.o.position.copy(it.p0).addScaledVector(it.dir, f * radius * 0.9));
+}
+INSPECT.explode = explode;
+
+(async () => {
+  const man = await OM.loadManifest(src.replace(/\.glb$|\.gz\.txt$/, '') + '.json');
+  const g = await OM.loadModel(src);
+  root.add(g);
+  const groups = (man && man.info && man.info.groups) || {};
+  OM.paint(g, groups, M);
+  const box = new THREE.Box3().setFromObject(g); box.getCenter(center); radius = box.getSize(new THREE.Vector3()).length() / 2;
+  // oggetti da esplodere: le istanze (figli diretti) o, se c'è un solo livello, le parti
+  const lvl = g.children.length > 1 ? g.children : (g.children[0] ? g.children[0].children : []);
+  items = lvl.map(o => { const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()); const d = c.clone().sub(center); return { o, p0: o.position.clone(), dir: d.lengthSq() > 1e-6 ? d.normalize() : new THREE.Vector3(1, 0, 0) }; });
+  // porte come piccole frecce (asse) + punto
+  if (man && man.ports) for (const [k, p] of Object.entries(man.ports)) {
+    const o = new THREE.Vector3(...p.origin), a = new THREE.Vector3(...p.axis);
+    portsG.add(new THREE.ArrowHelper(a, o, radius * 0.35, 0x4FC3FF, radius * 0.06, radius * 0.03));
+  }
+  document.getElementById('nm').textContent = man ? man.name : src;
+  document.getElementById('sub').textContent = man ? Object.keys(man.ports || {}).length + ' porte · ' + (man.info && man.info.note || '') : '';
+  view(+(q.get('az') || 35), +(q.get('el') || 22), +(q.get('zoom') || 1));
+  if (q.get('ex')) explode(+q.get('ex'));
+  INSPECT.ready = true;
+})().catch(e => { document.getElementById('nm').textContent = 'Errore: ' + e.message; INSPECT.error = String(e); });
+
+document.getElementById('ex').addEventListener('input', e => explode(+e.target.value));
+document.getElementById('pt').addEventListener('change', e => { portsG.visible = e.target.checked; });
+INSPECT.ports = v => { portsG.visible = v; };
+(function loop() { ctl.update(); R.render(S, cam); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

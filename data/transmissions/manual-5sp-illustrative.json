@@ -1,0 +1,11 @@
+{
+ "id": "manual-5sp-illustrative",
+ "name": "Cambio manuale a 5 marce, due alberi (illustrativo)",
+ "values": {
+  "gears": {"v": {"1": [12, 42], "2": [19, 35], "3": [24, 30], "4": [28, 26], "5": [31, 23]}, "band": "D", "src": [], "note": "rapporti plausibili per un'utilitaria, non di un'auto precisa"},
+  "final": {"v": [17, 69], "band": "D", "src": []},
+  "normal_module": {"v": 2.5, "band": "D", "src": []},
+  "helix_deg": {"v": 25, "band": "D", "src": []},
+  "center_distance_mm": {"v": 74.5, "band": "D", "src": [], "note": "calcolato da modulo, elica e somma denti 54"}
+ }
+}

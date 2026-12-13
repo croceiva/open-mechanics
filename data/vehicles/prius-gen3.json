@@ -1,0 +1,14 @@
+{
+ "id": "prius-gen3",
+ "name": "Toyota Prius terza generazione (2009-2015)",
+ "engine": "2zr-fxe", "transmission": "toyota-p410",
+ "values": {
+  "wheel_radius_m": {"v": 0.31, "band": "D", "src": [], "note": "raggio sotto carico arrotondato, usato per tutta la cinematica"}
+ },
+ "history": {
+  "g21": {"v": "progetto G21 dall'estate 1993, avvio ufficiale febbraio 1994; a novembre 1994 si chiede che sia ibrida con consumi dimezzati", "band": "A", "src": ["toyota-g21"]},
+  "prius_launch": {"v": "dicembre 1997 in Giappone, in coincidenza con la COP3 di Kyoto", "band": "A", "src": ["toyota-g21"]},
+  "ths2": {"v": 2004, "band": "A", "src": ["toyota-g21"]},
+  "trw_precursor": {"v": "TRW 1968-1971, brevetto US 3.566.717, paper SAE 710235; nessuna casa la adottò", "band": "A", "src": ["us-3566717", "sae-710235", "ethw-trw"]}
+ }
+}

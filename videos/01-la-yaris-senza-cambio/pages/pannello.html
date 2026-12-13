@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trasmissione ibrida Prius in 3D</title>
+<meta name="claude:search" content="Modello 3D interattivo della trasmissione ibrida Toyota Prius di terza generazione: motore termico a quattro cilindri, i due motori-generatori MG1 e MG2, il ruotismo epicicloidale ripartitore e il riduttore, fino all'albero di uscita e alla riduzione finale. Si sceglie la velocità dell'auto e i giri del motore e tutto ruota con la cinematica reale, con un diagramma a leva e le fonti di ogni dato. Stile ologramma blu su fondo scuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050C18;--panel:#08142A;--ink:#E6F2FF;--mute:#8FA5BE;--az:#4FC3FF;--steel:#8AA6C6;--ind:#8F9BFF;--line:rgba(92,180,255,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.08;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--az);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 400px}}
+.stage{position:relative;height:62vh;min-height:360px;background:radial-gradient(ellipse at 50% 45%,#0B1D38 0%,#050C18 70%);overflow:hidden}
+@media(min-width:980px){.stage{height:100vh;position:sticky;top:0}}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(92,180,255,.04) 0 1px,transparent 1px 3px)}
+.head{position:absolute;left:16px;top:14px;right:16px;pointer-events:none}
+.head h1{font-size:clamp(22px,3.2vw,34px);text-shadow:0 0 18px rgba(79,195,255,.55)}
+.head p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:560px}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font:500 12px/1.2 "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap;padding:3px 7px;border:1px solid var(--line);background:rgba(5,12,24,.72);transform:translate(-50%,-140%);text-shadow:0 0 8px rgba(79,195,255,.6)}
+.lab b{font-weight:500;color:var(--az)}
+.hint{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--mute)}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--az);font-size:14px}
+</style>
+<div class="wrap">
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="scan"></div>
+  <div class="head"><h1>Trasmissione ibrida Toyota, terza generazione</h1><p>Dal motore termico all'albero di uscita. Trascina per ruotare, pizzica o rotella per lo zoom.</p></div>
+  <div id="labels"></div>
+  <div class="hint mono" id="slow"></div>
+  <div class="load mono" id="load">Carico il modello 3D…</div>
+</div>
+
+<style>
+.side{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px 40px;display:flex;flex-direction:column;gap:22px}
+.side h2{font-size:18px;color:var(--az)}
+.side p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:#0B1D38;border-radius:20px;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--az);box-shadow:0 0 12px rgba(79,195,255,.35);color:#fff}
+.note{min-height:42px;font-size:14px;color:var(--ink);margin-top:10px}
+.sl{display:grid;gap:4px;margin-top:12px}
+.sl label{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.sl output{color:var(--ink);font-family:"JetBrains Mono",monospace}
+input[type=range]{width:100%;accent-color:var(--az);height:28px}
+.rows{display:grid;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.2em;gap:8px;align-items:center;font-size:14px}
+.row .bar{height:8px;background:#0B1D38;position:relative;border-radius:4px}
+.row .bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.row .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute);opacity:.5}
+.row span:last-child{text-align:right;font-family:"JetBrains Mono",monospace}
+.warn{color:#FFD27A;font-size:13px;min-height:18px;margin-top:6px}
+.toggles{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px}
+.toggles label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}
+.toggles input{width:20px;height:20px;accent-color:var(--az)}
+svg.lever{width:100%;height:220px;display:block;margin-top:8px}
+.src{display:grid;gap:10px;margin-top:10px;font-size:14px}
+.src div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px}
+.tag{font:500 12px/1 "JetBrains Mono",monospace;border:1px solid;border-radius:4px;padding:4px 0;text-align:center;height:22px}
+.tA{color:#7CF2B8;border-color:#7CF2B8}.tB{color:var(--az);border-color:var(--az)}.tC{color:#FFD27A;border-color:#FFD27A}.tD{color:var(--mute);border-color:var(--mute)}
+.src a{color:var(--az)}
+</style>
+<aside class="side">
+  <section>
+    <h2>Scegli una situazione</h2>
+    <div class="chips" id="presets"></div>
+    <div class="note" id="note"></div>
+    <div class="sl"><label for="v">Velocità dell'auto <output id="vo"></output></label><input type="range" id="v" min="0" max="180" step="1"></div>
+    <div class="sl"><label for="ne">Giri motore termico <output id="neo"></output></label><input type="range" id="ne" min="0" max="5200" step="50"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="exp"> Vista esplosa</label>
+      <label><input type="checkbox" id="fin" checked> Riduzione verso le ruote</label>
+      <label><input type="checkbox" id="blk" checked> Basamento e testata</label>
+      <label><input type="checkbox" id="run" checked> Movimento</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Chi gira e quanto</h2>
+    <p>Barre centrate sullo zero: a destra gira in avanti, a sinistra all'indietro. Scala ±14.000 rpm.</p>
+    <div class="rows" id="rows"></div>
+    <div class="warn" id="warn"></div>
+  </section>
+
+  <section>
+    <h2>Diagramma a leva</h2>
+    <p>I tre alberi del ripartitore stanno sempre su una retta: fissati due regimi, il terzo è obbligato. Le distanze tra le aste sono nel rapporto dei denti, 78 a 30.</p>
+    <svg class="lever" id="lever" role="img" aria-label="Diagramma a leva con i regimi di MG1, motore e corona"></svg>
+  </section>
+
+  <section>
+    <h2>Da dove vengono i numeri</h2>
+    <p>Ogni dato porta una fascia di affidabilità.</p>
+    <div class="src">
+      <div><span class="tag tA">A</span><span>Collegamenti: solare–MG1, portatreno–motore, corona–uscita, MG2 sul solare del riduttore con portatreno fisso. Manuali tecnici Toyota.</span></div>
+      <div><span class="tag tA">A</span><span>Riduttore MG2 2,636, rapporto finale 3,267, MG2 fino a 13.900 rpm. Articolo Toyota sulla trasmissione P410, <a href="https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf">EVS24, 2009</a>.</span></div>
+      <div><span class="tag tA">A</span><span>Motore 2ZR-FXE: 4 cilindri, alesaggio 80,5 mm, corsa 88,3 mm, ordine di scoppio 1-3-4-2. Manuale d'uso Prius e schede tecniche.</span></div>
+      <div><span class="tag tB">B</span><span>Denti: ripartitore 30/23/78, riduttore 22/18/58, rinvio 54/55, finale 24/77. Pubblicati dalla comunità, coerenti con i rapporti ufficiali (58/22 = 2,636; 55/54 × 77/24 = 3,267).</span></div>
+      <div><span class="tag tC">C</span><span>Raggio della ruota 0,31 m, da pneumatico 195/65 R15. Sposta la velocità di qualche percento.</span></div>
+      <div><span class="tag tB">B</span><span>Profili dei denti: evolvente a 20°. Sole e corone sono generati per inviluppo dal satellite, come in una dentatrice, all’interasse di lavoro: la correzione di dentatura viene da sé. Controllo numerico: nessuna compenetrazione in presa.</span></div>
+      <div><span class="tag tD">D</span><span>Illustrativo: moduli e larghezze dei denti, angolo d’elica 18°, forme di basamento, testata e motori elettrici, lunghezza della biella, numero di satelliti del riduttore, ordine assiale esatto dei componenti.</span></div>
+    </div>
+  </section>
+</aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+// ---------- dati (P410, Prius 2010) ----------
+const Z={s:30,p:23,r:78,s2:22,p2:18,r2:58,cd:54,cv:55,fp:24,fr:77};
+const FD=(Z.cv/Z.cd)*(Z.fr/Z.fp);          // 3.267
+const RW=0.31;                              // raggio ruota, m
+const MG2MAX=13900;
+const C={steel:0x8AA6C6,az:0x4FC3FF,white:0xE6F2FF,ind:0x8F9BFF,mute:0x5C7390};
+
+// ---------- cinematica ----------
+function kin(v,ne){
+  const wheel=v/3.6/RW/(2*Math.PI)*60;
+  const ring=wheel*FD;
+  const mg1=((Z.s+Z.r)*ne-Z.r*ring)/Z.s;
+  const mg2=ring*Z.r2/Z.s2;
+  return {wheel,ring,mg1,mg2,ne};
+}
+
+// ---------- scena ----------
+const cv=document.getElementById('cv'),stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.85;
+const S=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+S.add(new THREE.HemisphereLight(0xcfe6ff,0x0b1424,0.6));
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(-400,900,700);S.add(key);
+const rim=new THREE.DirectionalLight(0x4FC3FF,1.2);rim.position.set(600,200,-900);S.add(rim);
+const cam=new THREE.PerspectiveCamera(36,1,10,20000);
+const ctl=new THREE.OrbitControls(cam,cv);
+ctl.target.set(-40,40,-90);ctl.enableDamping=true;ctl.dampingFactor=.08;
+const world=new THREE.Group();S.add(world);
+
+// materiali
+const M={
+ steel:new THREE.MeshStandardMaterial({color:0x93A6BA,metalness:.85,roughness:.32,envMapIntensity:.75,transparent:true,opacity:.92}),
+ steelD:new THREE.MeshStandardMaterial({color:0x7F8FA1,metalness:.85,roughness:.4,envMapIntensity:.8,transparent:true,opacity:.92}),
+ shaft:new THREE.MeshStandardMaterial({color:0xA9B7C6,metalness:.9,roughness:.25}),
+ alu:new THREE.MeshStandardMaterial({color:0xBFCADA,metalness:.5,roughness:.45,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}),
+ piston:new THREE.MeshStandardMaterial({color:0xB9C3CE,metalness:.6,roughness:.38,envMapIntensity:.7}),
+ lam:new THREE.MeshStandardMaterial({color:0x5E6E80,metalness:.7,roughness:.45,transparent:true,opacity:.6,depthWrite:false}),
+ cu:new THREE.MeshStandardMaterial({color:0xB07A55,metalness:.85,roughness:.35,transparent:true,opacity:.85}),
+ mag:new THREE.MeshStandardMaterial({color:0x2C3644,metalness:.4,roughness:.5}),
+ rotor:new THREE.MeshStandardMaterial({color:0x8FA0B3,metalness:.8,roughness:.35,transparent:true,opacity:.9}),
+ compM:new THREE.MeshStandardMaterial({color:0x93A6BA,metalness:.85,roughness:.32,envMapIntensity:.75,transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide}),
+ glowE:new THREE.LineBasicMaterial({color:0x4FC3FF,transparent:true,opacity:.28,blending:THREE.AdditiveBlending})
+};
+// posizioni assiali (mm) e offset per la vista esplosa
+const X={eng:-180,damp:-100,mg1:-10,psd:90,comp:150,msr:215,mg2:320};
+const EXP={eng:-170,damp:-120,mg1:-65,psd:0,comp:0,msr:55,mg2:140};
+const parts={};function part(k){const g=new THREE.Group();g.position.x=X[k];world.add(g);parts[k]=g;return g;}
+const BORE=80.5,STROKE=88.3,RC=STROKE/2,ROD=142,PITCH=87.5;
+const cx=[0,1,2,3].map(i=>(i-3)*PITCH),throws=[0,Math.PI,Math.PI,0];
+const FIRE=[0,3*Math.PI,Math.PI,2*Math.PI];  // 1-3-4-2
+const m1=2.2,a1=27*m1,m2=2.0,a2=(22+18)/2*m2,mc=3.9,mf=4.2;
+const d1=(Z.cd+Z.cv)/2*mc,g1=-2.0,d2=(Z.fp+Z.fr)/2*mf,g2=-2.2;
+const cAx=new THREE.Vector3(X.comp,d1*Math.cos(g1),d1*Math.sin(g1));
+const FX=X.comp+150;
+const dAx=new THREE.Vector3(FX,cAx.y+d2*Math.cos(g2),cAx.z+d2*Math.sin(g2));
+function shaftMesh(r,len,mat){const g=new THREE.CylinderGeometry(r,r,len,32);g.rotateZ(Math.PI/2);return new THREE.Mesh(g,mat||M.shaft);}
+function edges(mesh,mat){const l=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,35),mat);mesh.add(l);return l;}
+
+const A={};  // oggetti animati
+const fin=new THREE.Group();world.add(fin);
+let ready=false;
+function build(G){
+  const get=n=>{const o=G.getObjectByName(n);const m=new THREE.Mesh(o.geometry,M.steel);return m;};
+  const put=(n,mat,parent,pos)=>{const m=get(n);m.material=mat;if(pos)m.position.copy(pos);parent.add(m);return m;};
+  // motore
+  const eng=part('eng');
+  A.crank=put('crank',M.steelD,eng);
+  for(const n of ['block','head','pan']){const m=put(n,M.alu,eng);m.renderOrder=2;edges(m,M.glowE);A[n]=m;}
+  A.pis=[];A.rod=[];A.wp=[];A.glow=[];
+  cx.forEach(x=>{
+    A.pis.push(put('piston',M.piston,eng,new THREE.Vector3(x,0,0)));
+    A.wp.push(put('wpin',M.shaft,eng,new THREE.Vector3(x,0,0)));
+    A.rod.push(put('rod',M.steelD,eng,new THREE.Vector3(x,0,0)));
+    const gl=new THREE.Mesh(new THREE.CylinderGeometry(38,38,14,32),new THREE.MeshBasicMaterial({color:0xFFE2A0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+    gl.position.set(x,240,0);eng.add(gl);A.glow.push(gl);
+  });
+  // smorzatore e albero d'ingresso
+  const damp=part('damp');A.damper=put('damper',M.steelD,damp);A.springs=put('dsprings',M.steel,damp);
+  A.inShaft=shaftMesh(13,1,M.shaft);world.add(A.inShaft);
+  // MG1
+  const g1p=part('mg1');put('mg1_stator',M.lam,g1p);put('mg1_wind',M.cu,g1p);
+  A.mg1=new THREE.Group();g1p.add(A.mg1);A.mg1.add(put('mg1_rotor',M.rotor,A.mg1));A.mg1.add(put('mg1_mag',M.mag,A.mg1));
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(22,22,X.psd-X.mg1-15,32,1,true),M.shaft);tube.geometry.rotateZ(Math.PI/2);tube.position.x=(X.psd-X.mg1-15)/2+10;A.mg1.add(tube);
+  // ripartitore
+  const psd=part('psd');
+  A.sun=put('sun',M.steel,psd);A.carrier=put('carrier',M.steelD,psd);
+  A.pins=[0,1,2,3].map(i=>({m:put('pin',M.steel,psd),th:i*Math.PI/2}));
+  // composto
+  const comp=part('comp');A.comp=put('comp',M.compM,comp);A.comp.renderOrder=1;
+  // riduttore + MG2
+  const msr=part('msr');A.sun2=put('sun2',M.steel,msr);put('carrier2',M.steelD,msr);
+  A.pins2=[0,1,2,3].map(i=>{const t=i*Math.PI/2,m=put('pin2',M.steel,msr,new THREE.Vector3(0,a2*Math.cos(t),a2*Math.sin(t)));return {m,th:t};});
+  const g2p=part('mg2');put('mg2_stator',M.lam,g2p);put('mg2_wind',M.cu,g2p);
+  A.mg2=new THREE.Group();g2p.add(A.mg2);A.mg2.add(put('mg2_rotor',M.rotor,A.mg2));A.mg2.add(put('mg2_mag',M.mag,A.mg2));
+  const s2=shaftMesh(10,X.mg2-X.msr,M.shaft);s2.position.x=-(X.mg2-X.msr)/2;A.mg2.add(s2);
+  // riduzione verso le ruote
+  A.cv=put('cv',M.steel,fin,cAx);A.fp=put('fp',M.steel,fin,new THREE.Vector3(FX,cAx.y,cAx.z));
+  A.cs=shaftMesh(15,FX-X.comp+40);A.cs.position.set((FX+X.comp)/2,cAx.y,cAx.z);fin.add(A.cs);
+  A.fr=put('fr',M.steel,fin,dAx);A.half=shaftMesh(18,900);A.half.position.copy(dAx);fin.add(A.half);
+  ready=true;document.getElementById('load').style.display='none';
+}
+const ld=document.getElementById('load');
+(async()=>{
+  try{
+    const gz=typeof DecompressionStream!=='undefined';
+    const res=await fetch(gz?'parts.gz.txt':'parts.b64.txt');
+    const tot=+res.headers.get('Content-Length')||0,rd=res.body.getReader(),chunks=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;ld.textContent='Carico il modello 3D\u2026 '+(tot?Math.round(got/tot*100)+'%':(got/1e6).toFixed(1)+' MB');}
+    const txt=new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
+    const bin=Uint8Array.from(atob(txt.trim()),c=>c.charCodeAt(0));
+    let buf=bin.buffer;
+    if(gz)buf=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    new THREE.GLTFLoader().parse(buf,'',g=>build(g.scene),()=>{ld.textContent='Il modello 3D non si è caricato. Ricarica la pagina.';});
+  }catch(err){ld.textContent='Il modello 3D non si è caricato. Ricarica la pagina.';}
+})();
+
+// ---------- etichette ----------
+const LBL=[
+ ['Motore termico 2ZR-FXE',()=>parts.eng,[-1.5*PITCH,400,0]],
+ ['MG1',()=>parts.mg1,[0,120,0]],
+ ['Ripartitore',()=>parts.psd,[0,-110,40]],
+ ['Composto (uscita)',()=>parts.comp,[10,125,0]],
+ ['Riduttore MG2',()=>parts.msr,[0,-80,0]],
+ ['MG2',()=>parts.mg2,[0,160,0]],
+ ['Riduzione finale 3,267',()=>fin,[dAx.x,dAx.y-185,dAx.z]],
+];
+const lbBox=document.getElementById('labels');
+lbBox.innerHTML=LBL.map((l,i)=>`<div class="lab" id="lb${i}">${l[0]}</div>`).join('');
+const v3=new THREE.Vector3();
+function placeLabels(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  LBL.forEach((l,i)=>{
+    const el=document.getElementById('lb'+i),o=l[1]();
+    if(!ready||!o||!o.visible){el.style.display='none';return;}
+    v3.set(...l[2]);o.localToWorld(v3);v3.project(cam);
+    el.style.display=v3.z>1?'none':'block';
+    el.style.left=((v3.x+1)/2*w)+'px';el.style.top=((1-v3.y)/2*h)+'px';
+  });
+}
+
+// ---------- stato e UI ----------
+const PRE=[
+ {n:'Ricarica da fermo',v:0,ne:1200,t:'Auto ferma, motore acceso: la corona è bloccata dalle ruote, tutta la potenza va a MG1 che fa da generatore.'},
+ {n:'Partenza in elettrico',v:20,ne:0,t:'Motore spento. MG2 spinge da solo; MG1 gira all’indietro a vuoto, trascinato dalla corona.'},
+ {n:'Città, 50 km/h',v:50,ne:0,t:'Ancora tutto elettrico. Più vai veloce, più MG1 gira forte all’indietro: è questo che limita la velocità in elettrico.'},
+ {n:'Crociera, 90 km/h',v:90,ne:1600,t:'Motore a 1.600 rpm e MG1 quasi fermo: la potenza del motore passa quasi tutta per via meccanica, il caso più efficiente.'},
+ {n:'Autostrada, 130 km/h',v:130,ne:3500,t:'Motore più su di giri. MG1 gira in avanti come generatore, MG2 è a circa 10.000 rpm.'},
+ {n:'Retromarcia',v:-15,ne:0,t:'Non c’è una marcia indietro: MG2 gira al contrario e il motore resta spento.'}
+];
+const st={v:50,ne:0,th:0,ps:0,block:true,run:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+const SLOW=1/120;
+const $=id=>document.getElementById(id);
+$('slow').textContent='rallentato 120 volte';
+$('run').checked=st.run;
+$('presets').innerHTML=PRE.map((p,i)=>`<button type="button" id="pr${i}" aria-pressed="false">${p.n}</button>`).join('');
+function setPreset(i){
+  const p=PRE[i];st.v=p.v;st.ne=p.ne;$('note').textContent=p.t;
+  PRE.forEach((_,j)=>$('pr'+j).setAttribute('aria-pressed',j===i));
+  $('v').min=p.v<0?-30:0;sync();
+}
+PRE.forEach((_,i)=>$('pr'+i).addEventListener('click',()=>setPreset(i)));
+$('v').addEventListener('input',e=>{st.v=+e.target.value;clearPre();sync();});
+$('ne').addEventListener('input',e=>{st.ne=+e.target.value;clearPre();sync();});
+$('exp').addEventListener('change',e=>{st.exp=e.target.checked;});
+$('fin').addEventListener('change',e=>{fin.visible=e.target.checked;});
+$('run').addEventListener('change',e=>{st.run=e.target.checked;});
+$('blk').addEventListener('change',e=>{st.block=e.target.checked;});
+function clearPre(){PRE.forEach((_,j)=>$('pr'+j).setAttribute('aria-pressed','false'));$('note').textContent='Valori liberi: la trasmissione accetta qualunque coppia velocità–giri, il limite lo danno i regimi massimi dei motori.';}
+const fmt=x=>Math.round(x).toLocaleString('it-IT');
+const RWS=[['Motore','ne','#8AA6C6'],['MG1','mg1','#4FC3FF'],['Corona (uscita)','ring','#E6F2FF'],['MG2','mg2','#8F9BFF'],['Ruote','wheel','#7CF2B8']];
+$('rows').innerHTML=RWS.map(r=>`<div class="row"><span>${r[0]}</span><div class="bar"><i id="b_${r[1]}" style="background:${r[2]}"></i></div><span id="t_${r[1]}"></span></div>`).join('');
+let K;
+function sync(){
+  $('v').value=st.v;$('ne').value=st.ne;
+  $('vo').textContent=st.v+' km/h';$('neo').textContent=st.ne?fmt(st.ne)+' rpm':'spento';
+  K=kin(st.v,st.ne);
+  RWS.forEach(r=>{
+    const val=K[r[1]],f=Math.max(-1,Math.min(1,val/14000)),b=$('b_'+r[1]);
+    b.style.left=(f<0?50+f*50:50)+'%';b.style.width=Math.abs(f*50)+'%';
+    $('t_'+r[1]).textContent=fmt(val);
+  });
+  $('warn').textContent=Math.abs(K.mg2)>MG2MAX?'Oltre il regime massimo di MG2 (13.900 rpm): l’auto non può andare così veloce.':Math.abs(K.mg2)>0.9*MG2MAX?'MG2 vicino al suo massimo di 13.900 rpm.':'';
+  drawLever();
+}
+// diagramma a leva
+const lev=$('lever');
+function drawLever(){
+  const w=lev.clientWidth||320,h=220,pad=34,top=16,bot=h-24;
+  const xs=pad,xc=pad+(w-2*pad)*Z.r/(Z.r+Z.s),xr=w-pad;
+  const lim=14000,y=v=>top+(bot-top)*(1-(v+lim)/(2*lim));
+  const pts=[[xs,K.mg1,'MG1','#4FC3FF'],[xc,K.ne,'Motore','#8AA6C6'],[xr,K.ring,'Corona','#E6F2FF']];
+  let s=`<line x1="${pad-10}" x2="${w-pad+10}" y1="${y(0)}" y2="${y(0)}" stroke="#5C7390" stroke-dasharray="3 5"/>`;
+  s+=`<text x="${w-pad+12}" y="${y(0)+4}" fill="#8FA5BE" font-size="11" font-family="JetBrains Mono">0</text>`;
+  pts.forEach(p=>{s+=`<line x1="${p[0]}" x2="${p[0]}" y1="${top}" y2="${bot}" stroke="${p[3]}" stroke-opacity=".35"/><text x="${p[0]}" y="${h-6}" fill="${p[3]}" font-size="12" text-anchor="middle" font-family="JetBrains Mono">${p[2]}</text>`;});
+  s+=`<line x1="${xs}" y1="${y(K.mg1)}" x2="${xr}" y2="${y(K.ring)}" stroke="#4FC3FF" stroke-width="2"/>`;
+  pts.forEach(p=>{const yy=y(Math.max(-lim,Math.min(lim,p[1])));s+=`<circle cx="${p[0]}" cy="${yy}" r="5" fill="${p[3]}"/><text x="${p[0]+(p[0]===xr?-8:8)}" y="${yy-8}" fill="#E6F2FF" font-size="11" text-anchor="${p[0]===xr?'end':'start'}" font-family="JetBrains Mono">${fmt(p[1])}</text>`;});
+  lev.setAttribute('viewBox',`0 0 ${w} ${h}`);lev.innerHTML=s;
+}
+
+// ---------- animazione ----------
+const BASE=new THREE.Vector3(-700,560,1480);let fitted=false;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  if(!fitted){const k=Math.max(1,0.95/cam.aspect);cam.position.copy(ctl.target).add(BASE.clone().multiplyScalar(k));ctl.update();fitted=true;}
+  drawLever();}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+let last=performance.now();
+const TAU=2*Math.PI;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(st.run){st.th+=K.ne/60*TAU*dt*SLOW;st.ps+=K.mg1/60*TAU*dt*SLOW;}
+  if(ready){
+    const th=st.th,ps=st.ps;
+    A.crank.rotation.x=th;A.inShaft.rotation.x=th;
+    cx.forEach((x,i)=>{
+      const a=th+throws[i],py=RC*Math.cos(a),pz=RC*Math.sin(a),yp=py+Math.sqrt(ROD*ROD-pz*pz);
+      A.pis[i].position.y=yp;A.wp[i].position.y=yp;
+      A.rod[i].position.set(x,py,pz);A.rod[i].rotation.x=Math.atan2(-pz,yp-py);
+      const ph=((th-FIRE[i])%(4*Math.PI)+4*Math.PI)%(4*Math.PI);
+      A.glow[i].material.opacity=K.ne>0&&ph<Math.PI?.45*(1-ph/Math.PI):0;A.glow[i].position.y=yp+35;
+    });
+    parts.damp.rotation.x=th;
+    A.sun.rotation.x=ps;A.mg1.rotation.x=ps;A.carrier.rotation.x=th;
+    A.pins.forEach(p=>{const t=th+p.th;p.m.position.set(0,a1*Math.cos(t),a1*Math.sin(t));p.m.rotation.x=t+Math.PI-Math.PI/Z.p+(Z.s/Z.p)*(t-ps);});
+    const phr=th+Math.PI*Z.p/Z.r+(Z.s/Z.r)*(th-ps);
+    A.comp.rotation.x=phr;
+    const psi=-(Z.r2/Z.s2)*(phr-Math.PI*Z.p2/Z.r2);
+    A.sun2.rotation.x=psi;A.mg2.rotation.x=psi;
+    A.pins2.forEach(p=>{p.m.rotation.x=p.th+Math.PI-Math.PI/Z.p2+(Z.s2/Z.p2)*(p.th-psi);});
+    const pc=g1+Math.PI-Math.PI/Z.cv+(Z.cd/Z.cv)*(g1-phr);
+    A.cv.rotation.x=pc;A.fp.rotation.x=pc;A.cs.rotation.x=pc;
+    const pf=g2+Math.PI-Math.PI/Z.fr+(Z.fp/Z.fr)*(g2-pc);
+    A.fr.rotation.x=pf;A.half.rotation.x=pf;
+    for(const k in parts){const tgt=X[k]+(st.exp?EXP[k]:0);parts[k].position.x+=(tgt-parts[k].position.x)*.12;}
+    const x0=parts.damp.position.x,x1=parts.psd.position.x;A.inShaft.position.x=(x0+x1)/2;A.inShaft.scale.x=x1-x0;
+    for(const n of ['block','head','pan'])A[n].visible=st.block;
+  }
+  ctl.update();R.render(S,cam);placeLabels();
+  requestAnimationFrame(frame);
+}
+setPreset(2);resize();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

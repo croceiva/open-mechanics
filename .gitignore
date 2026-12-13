@@ -1,0 +1,9 @@
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+tools/node_modules
+node_modules
+# copie dei modelli accanto alle pagine: l'originale è in models/
+videos/*/pages/*.gz.txt
+videos/*/film/*.gz.txt

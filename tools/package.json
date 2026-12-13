@@ -1,0 +1,6 @@
+{
+  "name": "open-mechanics-tools",
+  "private": true,
+  "description": "three.js r128 servito in locale ai render di Playwright (il CDN può essere bloccato)",
+  "dependencies": { "three": "0.128.0" }
+}

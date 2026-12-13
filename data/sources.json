@@ -1,0 +1,17 @@
+{
+ "_readme": "Registro delle fonti. Ogni dato in data/ cita uno o più id di questo file.",
+ "toyota-evs24": {"title": "Toyota, Development of the hybrid system for the third-generation Prius (EVS24, 2009)", "url": "https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf", "kind": "primaria"},
+ "ornl-2010-prius": {"title": "ORNL, Evaluation of the 2010 Toyota Prius Hybrid Synergy Drive System, ORNL/TM-2010/253", "url": null, "kind": "primaria"},
+ "ornl-2004-prius": {"title": "ORNL, report sul sistema della Prius 2004 (conteggio denti della generazione precedente)", "url": null, "kind": "primaria"},
+ "sae-2009-01-1061": {"title": "SAE 2009-01-1061, sviluppo del motore 2ZR-FXE (Atkinson, EGR raffreddato, pompa acqua elettrica)", "url": null, "kind": "primaria"},
+ "sae-2012-01-0623": {"title": "SAE 2012-01-0623, transaxle P510 (Yaris/Aqua). A pagamento: NON letto", "url": null, "kind": "primaria, non consultata"},
+ "toyota-2zr-fxe": {"title": "Dati Toyota del motore 2ZR-FXE (alesaggio, corsa, rapporto di compressione, coppia e potenza)", "url": null, "kind": "primaria/secondaria"},
+ "motorfan-2zr": {"title": "Motor-Fan, articoli tecnici sul 2ZR-FXE (rendimento massimo, tasso di EGR)", "url": null, "kind": "secondaria"},
+ "toyota-1nz-fxe": {"title": "Dati del motore 1NZ-FXE (alesaggio, corsa, rapporto di compressione)", "url": null, "kind": "secondaria"},
+ "us-3566717": {"title": "Brevetto US 3.566.717 (TRW, Berman, Gelb, Richardson, 1971): trasmissione elettromeccanica con epicicloidale", "url": "https://patents.google.com/patent/US3566717A", "kind": "primaria"},
+ "sae-710235": {"title": "SAE 710235 (1971), TRW electromechanical transmission", "url": null, "kind": "primaria"},
+ "ethw-trw": {"title": "ETHW, storia della trasmissione elettromeccanica TRW", "url": null, "kind": "secondaria"},
+ "us-2817322": {"title": "Brevetto US 2.817.322 (Miller, 1957)", "url": "https://patents.google.com/patent/US2817322A", "kind": "primaria"},
+ "toyota-g21": {"title": "Toyota, storia del progetto G21 e della Prius (75 Years of Toyota)", "url": null, "kind": "primaria"},
+ "forum-priuschat": {"title": "Forum di proprietari (PriusChat e simili): avvio obbligato ~46 mph, modalità B, retromarcia", "url": null, "kind": "forum"}
+}
