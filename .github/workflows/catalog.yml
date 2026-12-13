@@ -1,0 +1,57 @@
+# Catalogo 3D su GitHub Pages: a ogni push controlla i test, costruisce tutti i pezzi di
+# openmech/cad e pubblica openmech/viewer/catalog.html con i GLB generati.
+name: catalogo
+
+on:
+  push:
+    branches: [struttura-lego, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: dipendenze
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libgl1
+          pip install -e ".[cad,dev]"
+      - name: test
+        run: python -m pytest -q tests
+      - name: pezzi 3D
+        run: python -m openmech.tools.build
+      - name: sito
+        run: |
+          mkdir -p site/openmech/viewer site/build
+          cp openmech/viewer/*.html openmech/viewer/*.js site/openmech/viewer/
+          cp -r build/cad site/build/cad
+          echo '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=openmech/viewer/catalog.html"><title>open-mechanics</title>' > site/index.html
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

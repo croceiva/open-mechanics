@@ -7,6 +7,8 @@ Il lavoro fatto per un progetto resta pronto per il successivo, come i mattoncin
 *Open-source mechanical engineering (IT/EN): reusable parametric 3D parts, kinematics, 2D
 drawings and sourced data, plus one workbench folder per project.*
 
+**Catalogo 3D:** https://croceiva.github.io/open-mechanics/ (si aggiorna da solo a ogni push).
+
 ## Struttura
 
 ```
@@ -22,12 +24,13 @@ open-mechanics/
 │   ├── draw2d/          disegni 2D in stile ologramma
 │   ├── style/           palette e font del canale
 │   ├── core/            il meccanismo Lego (porte, montaggio, export) e la lettura di data/
-│   ├── viewer/          pagina per vedere un pezzo 3D nel browser
+│   ├── viewer/          catalogo 3D e pagina per vedere un pezzo nel browser
 │   └── tools/           build (genera tutti i pezzi), render (foto di pezzi 3D e tavole 2D)
 ├── data/                DATI: un JSON per motore, trasmissione, veicolo; ogni numero ha fascia e fonte
 ├── projects/            BANCHI DI LAVORO: una cartella per progetto, qui si sperimenta
 │   └── ibrido-toyota/       come funziona la trasmissione ibrida Toyota (primo video)
-└── tests/               controlli automatici: cinematica e montaggio
+├── tests/               controlli automatici: cinematica e montaggio
+└── .github/workflows/   a ogni push: test, build di tutti i pezzi, catalogo su GitHub Pages
 ```
 
 Le due regole che tengono in ordine il repository:
@@ -47,8 +50,8 @@ python3 -m openmech.tools.build                     # tutti i pezzi in build/cad
 python3 -m pytest -q tests
 ```
 
-Vedere un pezzo: `python3 -m http.server` dalla radice e aprire
-`http://localhost:8000/openmech/viewer/inspect.html?src=../../build/cad/engine/piston.glb`.
+Il catalogo in locale: dopo il build, `python3 -m http.server` dalla radice e aprire
+`http://localhost:8000/openmech/viewer/catalog.html`.
 
 Montare un motore con i mattoncini:
 

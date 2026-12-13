@@ -6,7 +6,7 @@ risposte dirette.
 ## Struttura (vedi README.md)
 
 - `openmech/` libreria, `data/` dati con fonti, `projects/<nome>/` un banco di lavoro per
-  progetto, `tests/`. Niente altro in radice.
+  progetto, `tests/`, `.github/workflows/` (catalogo su GitHub Pages). Niente altro in radice.
 - La libreria deve restare ordinata ed essenziale: solo codice che si riusa. Niente foto,
   niente file generati, niente copie.
 - Il banco di lavoro di un progetto può essere più disordinato, ma ha un README con stato,
@@ -20,7 +20,8 @@ risposte dirette.
 - I pezzi 3D stanno in `openmech/cad/` a strati: `elements` → `engine`/`transmission`/
   `electric` → `powertrain`. Un assieme importa i pezzi degli strati sotto, mai li copia.
 - Un pezzo nuovo nasce nel progetto. Passa nella libreria (con porte, fascia, fonti e una riga
-  in `CATALOG.md` e in `PARTS`) quando un secondo progetto ne ha bisogno.
+  in `CATALOG.md` e in `PARTS`) quando un secondo progetto ne ha bisogno. La prima frase della
+  docstring del modulo è la descrizione che compare nel catalogo 3D.
 - Un progetto importa dalla libreria; la libreria non importa mai da un progetto.
 - Numeri: in `data/` con fascia (A-D) e fonti in `data/sources.json`. Mai numeri "magici" nel
   codice di un progetto se sono dati del mondo reale.

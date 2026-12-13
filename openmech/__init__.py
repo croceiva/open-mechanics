@@ -5,6 +5,6 @@
     kinematics/  equazioni del moto: epicicloidale (Willis), THS, manovellismo, fasi degli ingranaggi
     draw2d/      disegni 2D in stile ologramma
     style/       palette e font del canale
-    viewer/      pagina e runtime JS per vedere i modelli 3D nel browser
+    viewer/      catalogo 3D (catalog.html) e pagina per vedere un pezzo (inspect.html)
     tools/       build (tutti i pezzi in build/), render (foto di pezzi 3D e tavole 2D), browser
 """

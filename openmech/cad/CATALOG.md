@@ -5,6 +5,9 @@ geometrie (GLB) non stanno nel repository: si generano in `build/cad/` con
 `python3 -m openmech.tools.build`. I valori predefiniti riproducono il modello del progetto
 `ibrido-toyota`.
 
+Per vederli: https://croceiva.github.io/open-mechanics/ (o, in locale, `catalog.html` in
+`openmech/viewer/` dopo il build).
+
 Convenzioni: millimetri; assi di rotazione lungo **X**; angolo 0 su **+Y**, positivo da +Y
 verso +Z; cilindri del motore lungo +Y. Ogni pezzo dichiara le sue **porte** (origine, asse,
 riferimento angolare): un pezzo si monta su un altro facendo coincidere due porte.
@@ -63,4 +66,5 @@ Gli strati vanno dal basso verso l'alto: ogni strato usa solo quelli sotto.
 3. In `info`: fascia (A-D), fonti (id di `data/sources.json`), gruppi di colore.
 4. Se ha più corpi che si muovono tra loro: `preview()` (montato) e una funzione di montaggio
    come `planetary.mount`.
-5. Aggiungerlo a `PARTS` in `cad/__init__.py` e una riga qui.
+5. Aggiungerlo a `PARTS` in `cad/__init__.py` e una riga qui: al push successivo compare nel
+   catalogo 3D, con la prima frase della docstring come descrizione.
