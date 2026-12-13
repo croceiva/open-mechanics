@@ -55,7 +55,7 @@ def parts():
     # ingranaggio composto: corona del ripartitore + rinvio 54 + corona del riduttore + tamburo
     ringP = C["psd"].parts["ring"].copy(); ringP.apply_translation((-60, 0, 0))
     ringM = C["msr"].parts["ring"].copy(); ringM.apply_translation((65, 0, 0))
-    drum = extrude_x(Point(0, 0).buffer(96, resolution=64).difference(Point(0, 0).buffer(89, resolution=64)), 100, x=2)
+    drum = extrude_x(Point(0, 0).buffer(96, quad_segs=64).difference(Point(0, 0).buffer(89, quad_segs=64)), 100, x=2)
     C["compound"] = Component("ths_compound", {"compound": concat([ringP, cd.parts["counter_drive"], ringM, drum])},
                               {"axis": Port((0, 0, 0)), "psd_ring": Port((-60, 0, 0)), "msr_ring": Port((65, 0, 0)),
                                "counter_drive": Port((0, 0, 0))},

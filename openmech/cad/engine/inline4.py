@@ -46,7 +46,7 @@ def build(engine_id="2zr-fxe", theta=0.0, with_block=True, **over):
     crank = crankshaft.build(stroke=p["stroke"], pitch=p["pitch"], throws=p["throws"])
     rod = connecting_rod.build(length=p["rod"])
     pis = piston.build(bore=p["bore"])
-    asm = Assembly("engine_i4", info=dict(engine=engine_id, mechanism="crank_slider",
+    asm = Assembly("inline4", info=dict(engine=engine_id, mechanism="crank_slider",
                                           note="Pose animabili con pose(params, theta)."), params=p)
     P = pose(p, theta)
     asm.add("crank", crank, P["crank"])

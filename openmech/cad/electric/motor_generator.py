@@ -18,10 +18,10 @@ DEFAULTS = dict(stator_od=190.0, stator_id=116.0, slots=48, length=42.0, rotor_o
                 slot_depth=18.0, endturn_thick=16.0, magnet=(18.0, 4.4), magnet_v=0.45, magnet_depth=16.0, magnet_spread=12.0)
 
 
-def build(name="electric_machine", **kw):
+def build(name="motor_generator", **kw):
     p = {**DEFAULTS, **kw}
     ro, ri, L = p["stator_od"] / 2, p["stator_id"] / 2, p["length"]
-    g = Point(0, 0).buffer(ro, resolution=96).difference(Point(0, 0).buffer(ri, resolution=96))
+    g = Point(0, 0).buffer(ro, quad_segs=96).difference(Point(0, 0).buffer(ri, quad_segs=96))
     for k in range(p["slots"]):
         sl = Polygon([(ri - 1, -2.2), (ri + p["slot_depth"], -3.6), (ri + p["slot_depth"], 3.6), (ri - 1, 2.2)])
         g = g.difference(affinity.rotate(sl, 2 * np.pi * k / p["slots"], origin=(0, 0), use_radians=True))
@@ -36,7 +36,7 @@ def build(name="electric_machine", **kw):
     windings = trimesh.util.concatenate([endturn(ri + 11, p["endturn_thick"], s) for s in (1, -1)])
 
     rro, rri, Lr = p["rotor_od"] / 2, p["rotor_id"] / 2, L - 2
-    g = Point(0, 0).buffer(rro, resolution=96).difference(Point(0, 0).buffer(rri, resolution=48))
+    g = Point(0, 0).buffer(rro, quad_segs=96).difference(Point(0, 0).buffer(rri, quad_segs=48))
     mags = []
     mw, mt = p["magnet"]
     for k in range(p["poles"]):

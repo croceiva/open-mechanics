@@ -67,20 +67,20 @@ def generated(zg,zc,m,a,internal,blank_r,cutter_add=1.25,steps=90):
 def ring_gear(zg,zc,m,a,outer):
     rf_c=zc*m/2-1.25*m
     tip=a+rf_c+0.25*m                            # punta interna della corona, con gioco di fondo
-    ann=Point(0,0).buffer(outer,resolution=96).difference(Point(0,0).buffer(tip,resolution=96))
+    ann=Point(0,0).buffer(outer,quad_segs=96).difference(Point(0,0).buffer(tip,quad_segs=96))
     sp=generated(zg,zc,m,a,True,tip)
     return ann.difference(sp).buffer(0)
 
 def sun_gear(zg,zc,m,a,bore):
     rf_c=zc*m/2-1.25*m
     tip=a-rf_c-0.25*m
-    blank=Point(0,0).buffer(tip,resolution=96)
+    blank=Point(0,0).buffer(tip,quad_segs=96)
     sp=generated(zg,zc,m,a,False,tip)
     g=blank.difference(sp)
-    if bore: g=g.difference(Point(0,0).buffer(bore,resolution=48))
+    if bore: g=g.difference(Point(0,0).buffer(bore,quad_segs=48))
     return g.buffer(0)
 
 def ext_gear(z,m,x=0.0,bore=0.0,add=1.0):
     P,_=involute_gear(z,m,x=x,add=add)
-    if bore: P=P.difference(Point(0,0).buffer(bore,resolution=48))
+    if bore: P=P.difference(Point(0,0).buffer(bore,quad_segs=48))
     return P

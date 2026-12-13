@@ -21,7 +21,7 @@ SLEEVE = {1: ("12", 8), 2: ("12", -8), 3: ("34", 8), 4: ("34", -8), 5: ("5", 8)}
 def build(theta=0.0, gear_engaged=3, with_engine=True):
     L = LAYOUT
     gb, fd, cl = manual_gearbox.build(), final_drive.build(), clutch.build()
-    asm = Assembly("manual_drivetrain_5", params=dict(theta=theta, gear=gear_engaged, layout=L))
+    asm = Assembly("manual_5sp", params=dict(theta=theta, gear=gear_engaged, layout=L))
     tx = lambda x, y=0, z=0: TF.translation_matrix((x, y, z))
     rx = lambda a: TF.rotation_matrix(a, (1, 0, 0))
     if with_engine:

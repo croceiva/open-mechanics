@@ -18,7 +18,7 @@ DEFAULTS = dict(disc_r=(70.0, 105.0), disc_t=8.0, cover_r=120.0, fingers=18, dam
 def build(**kw):
     p = {**DEFAULTS, **kw}
     ri, ro = p["disc_r"]
-    disc = Point(0, 0).buffer(ro, resolution=96).difference(Point(0, 0).buffer(ri))
+    disc = Point(0, 0).buffer(ro, quad_segs=96).difference(Point(0, 0).buffer(ri))
     springs = []
     for k in range(p["damper_springs"]):
         t = k * 2 * np.pi / p["damper_springs"]

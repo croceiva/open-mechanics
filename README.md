@@ -23,7 +23,7 @@ open-mechanics/
 │   ├── style/           palette e font del canale
 │   ├── core/            il meccanismo Lego (porte, montaggio, export) e la lettura di data/
 │   ├── viewer/          pagina per vedere un pezzo 3D nel browser
-│   └── tools/           build (genera tutti i pezzi) e render (foto di un pezzo)
+│   └── tools/           build (genera tutti i pezzi), render (foto di pezzi 3D e tavole 2D)
 ├── data/                DATI: un JSON per motore, trasmissione, veicolo; ogni numero ha fascia e fonte
 ├── projects/            BANCHI DI LAVORO: una cartella per progetto, qui si sperimenta
 │   └── ibrido-toyota/       come funziona la trasmissione ibrida Toyota (primo video)

@@ -39,4 +39,4 @@ def build(**kw):
         ports[f"cylinder_{i + 1}"] = Port((x, 0, 0), (0, 1, 0), (0, 0, 1), "axis", f"asse del cilindro {i + 1}")
     info = dict(band="D", groups=dict(block="housing", head="housing", pan="housing"),
                 note="Involucri semplificati, da mostrare trasparenti.")
-    return Component("engine_block", parts, ports, p, info)
+    return Component("block", parts, ports, p, info)

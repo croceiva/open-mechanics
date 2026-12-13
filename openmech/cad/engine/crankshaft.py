@@ -43,7 +43,7 @@ def build(**kw):
     for x, t in zip(cx, p["throws"]):
         py, pz = RC * np.cos(t), RC * np.sin(t)
         crank = crank.fuse(cq_cyl_x(p["pin_d"] / 2, p["pin_w"], x - p["pin_w"] / 2, py, pz))
-        w = Point(0, 0).buffer(p["web_r"][0], resolution=32).union(Point(py, pz).buffer(p["web_r"][1], resolution=32)).convex_hull
+        w = Point(0, 0).buffer(p["web_r"][0], quad_segs=32).union(Point(py, pz).buffer(p["web_r"][1], quad_segs=32)).convex_hull
         ang, sp, R = t + np.pi, p["counterweight_span"], p["counterweight_r"]
         cw = Polygon([(0, 0)] + [(R * np.cos(ang + a), R * np.sin(ang + a)) for a in np.linspace(-sp, sp, 24)]).buffer(4)
         web = w.union(cw)

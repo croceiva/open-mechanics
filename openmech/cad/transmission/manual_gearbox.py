@@ -48,7 +48,7 @@ def build(gearset="manual-5sp-illustrative", **kw):
     info = dict(band="D", groups=groups, center_distance=A, ratios={n: z2 / z1 for n, z1, z2 in pairs},
                 input_parts=["input_shaft"], output_parts=[k for k in parts if k != "input_shaft"],
                 note="Ruote folli, mozzi e manicotti nel sistema del secondario; manicotti centrati in x=0.")
-    return Component("manual_gearbox_5", parts, ports, {**p, "gearset": gearset}, info)
+    return Component("manual_gearbox", parts, ports, {**p, "gearset": gearset}, info)
 
 
 def preview(out_dir=-2.0, **kw):

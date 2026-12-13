@@ -43,11 +43,11 @@ def profiles(p):
 
 def carrier_plate(a, n, hole_r, inner_r, lobe_r):
     ts = np.arange(n) * 2 * np.pi / n
-    g = unary_union([Point(0, 0).buffer(a * 0.55, resolution=48)] + [Point(a * np.cos(t), a * np.sin(t)).buffer(lobe_r, resolution=32) for t in ts])
+    g = unary_union([Point(0, 0).buffer(a * 0.55, quad_segs=48)] + [Point(a * np.cos(t), a * np.sin(t)).buffer(lobe_r, quad_segs=32) for t in ts])
     g = unary_union([g] + [Polygon([(0, 0), (a * np.cos(t - 0.25), a * np.sin(t - 0.25)), (a * np.cos(t + 0.25), a * np.sin(t + 0.25))]).buffer(6) for t in ts])
-    g = g.difference(Point(0, 0).buffer(inner_r, resolution=48))
+    g = g.difference(Point(0, 0).buffer(inner_r, quad_segs=48))
     for t in ts:
-        g = g.difference(Point(a * np.cos(t), a * np.sin(t)).buffer(hole_r, resolution=24))
+        g = g.difference(Point(a * np.cos(t), a * np.sin(t)).buffer(hole_r, quad_segs=24))
     return g
 
 
@@ -72,7 +72,7 @@ def build(**kw):
         ports[f"planet_{k + 1}"] = Port((0, a * np.cos(t), a * np.sin(t)), (1, 0, 0), (0, 1, 0), "pin")
     info = dict(band=dict(teeth="A", rest="D"), groups=dict(sun="steel", planet="steel", ring="ghost", carrier="steelD"),
                 center_distance=a, _profiles=G)
-    return Component("planetary_gearset", parts, ports, {**p, "center_distance": a}, info)
+    return Component("planetary", parts, ports, {**p, "center_distance": a}, info)
 
 
 def mount(asm, prefix, gs, T, phi_carrier=0.0, phi_sun=0.0, with_ring=True, fixed_carrier=False):
@@ -104,6 +104,6 @@ def preview(**kw):
     """Rotismo montato (satelliti al loro posto e in fase), per vederlo o fotografarlo."""
     from ...core.component import Assembly
     gs = build(**kw)
-    a = Assembly("planetary_gearset_preview")
+    a = Assembly("planetary_preview")
     mount(a, "pg", gs, np.eye(4), 0.0, 0.0)
     return a

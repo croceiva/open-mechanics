@@ -42,7 +42,7 @@ Dalla radice del repository; le uscite vanno in `build/ibrido-toyota/`.
 python3 projects/ibrido-toyota/models.py            # modelli 3D e profili 2D (prima di tutto il resto)
 python3 projects/ibrido-toyota/2d/sezione.py ibrido 60
 python3 projects/ibrido-toyota/2d/modi.py           # e così le altre tavole
-python3 -m openmech.draw2d.render build/ibrido-toyota/2d/*.html    # HTML -> PNG
+python3 -m openmech.tools.render build/ibrido-toyota/2d/*.html     # HTML -> PNG
 python3 projects/ibrido-toyota/3d/clipseq.py seq07.js 12
 python3 projects/ibrido-toyota/storyboard.py
 ```

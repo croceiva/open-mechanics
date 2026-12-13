@@ -29,10 +29,10 @@ def build(**kw):
     L, W = p["length"], p["width"]
     b0, b1 = p["beam"]
     sh = Polygon([(-b0 / 2, 0), (b0 / 2, 0), (b1 / 2, L), (-b1 / 2, L)])
-    sh = sh.union(Point(0, 0).buffer(p["big_end_od"] / 2, resolution=48)).union(Point(0, L).buffer(p["small_end_od"] / 2, resolution=32))
+    sh = sh.union(Point(0, 0).buffer(p["big_end_od"] / 2, quad_segs=48)).union(Point(0, L).buffer(p["small_end_od"] / 2, quad_segs=32))
     bx, br = p["bolt_bosses"][0], p["bolt_bosses"][1] / 2
     for s in (1, -1):
-        sh = sh.union(Point(s * bx, -4).buffer(br, resolution=16))
+        sh = sh.union(Point(s * bx, -4).buffer(br, quad_segs=16))
     rod = cq_yz_extrude(ring_yz(sh, swap=True), -W / 2, W)
     rod = rod.cut(cq_cyl_x(p["big_end_bore"] / 2, 40, -20)).cut(cq_cyl_x(p["small_end_bore"] / 2, 40, -20, y=L))
     # tasche del doppio T sulle due facce

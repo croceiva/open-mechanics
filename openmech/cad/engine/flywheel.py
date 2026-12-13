@@ -13,7 +13,7 @@ DEFAULTS = dict(outer_r=138.0, width=22.0, hub_r=30.0, ring_z=110, ring_module=2
 
 def build(**kw):
     p = {**DEFAULTS, **kw}
-    disk = Point(0, 0).buffer(p["outer_r"], resolution=96).difference(Point(0, 0).buffer(p["hub_r"]))
+    disk = Point(0, 0).buffer(p["outer_r"], quad_segs=96).difference(Point(0, 0).buffer(p["hub_r"]))
     rg = ext_gear(p["ring_z"], p["ring_module"]).difference(Point(0, 0).buffer(p["outer_r"] - 6))
     m = concat([extrude_x(disk, p["width"], simplify=0.04), extrude_x(rg, p["ring_width"], x=p["ring_x"], simplify=0.04)])
     W = p["width"]
