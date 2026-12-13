@@ -35,6 +35,12 @@ body.clean #hud,body.clean #ctl{display:none}
 // Uso: inspect.html?src=../../build/cad/engine/piston.glb[&clean=1][&az=35&el=20&zoom=1]
 // Legge accanto il manifesto <src senza .glb>.json (porte, gruppi di colore, fonti).
 const q = new URLSearchParams(location.search);
+// errori visibili nella pagina (anche sul telefono), invece dei tre puntini fermi
+function fail(msg) { document.getElementById('nm').textContent = 'Errore: ' + msg; window.INSPECT = Object.assign(window.INSPECT || {}, { error: String(msg) }); }
+addEventListener('error', e => fail(e.message));
+addEventListener('unhandledrejection', e => fail(e.reason && e.reason.message || e.reason));
+if (!window.THREE) fail('three.js non caricato (rete o CDN bloccati)');
+{ const t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) fail('WebGL non disponibile in questo browser'); }
 if (q.get('clean')) document.body.classList.add('clean');
 const src = q.get('src') || '../../build/cad/engine/piston.glb';
 const cv = document.getElementById('cv');
@@ -82,7 +88,7 @@ INSPECT.explode = explode;
   view(+(q.get('az') || 35), +(q.get('el') || 22), +(q.get('zoom') || 1));
   if (q.get('ex')) explode(+q.get('ex'));
   INSPECT.ready = true;
-})().catch(e => { document.getElementById('nm').textContent = 'Errore: ' + e.message; INSPECT.error = String(e); });
+})().catch(e => fail(e.message));
 
 document.getElementById('ex').addEventListener('input', e => explode(+e.target.value));
 document.getElementById('pt').addEventListener('change', e => { portsG.visible = e.target.checked; });
