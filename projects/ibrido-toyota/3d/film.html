@@ -437,7 +437,7 @@ function look(key,spec,dim,f){
     if(u.dim!==undefined)c.opacity=u.o0*(1-u.dim*f);}
 }
 const cap=document.createElement('div');cap.id='cap';document.body.appendChild(cap);
-const st2=document.createElement('style');st2.textContent="@font-face{font-family:SGf;src:url(sg500.woff2)}@font-face{font-family:JBf;src:url(jb400.woff2)}#cap{position:fixed;left:72px;bottom:64px;font:500 40px SGf,sans-serif;color:#E6F2FF;letter-spacing:.01em;text-shadow:0 0 18px rgba(79,195,255,.45);opacity:0;transition:none}#cap small{display:block;font:400 20px JBf,monospace;color:#8FA5BE;margin-top:8px;letter-spacing:.04em}#cap .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:14px;vertical-align:middle}";document.head.appendChild(st2);
+const st2=document.createElement('style');st2.textContent="@font-face{font-family:SGf;src:url(../../../openmech/style/fonts/SpaceGrotesk-Medium.woff2)}@font-face{font-family:JBf;src:url(../../../openmech/style/fonts/JetBrainsMono-Regular.woff2)}#cap{position:fixed;left:72px;bottom:64px;font:500 40px SGf,sans-serif;color:#E6F2FF;letter-spacing:.01em;text-shadow:0 0 18px rgba(79,195,255,.45);opacity:0;transition:none}#cap small{display:block;font:400 20px JBf,monospace;color:#8FA5BE;margin-top:8px;letter-spacing:.04em}#cap .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:14px;vertical-align:middle}";document.head.appendChild(st2);
 window.FILM_EXTRA={look,cap(html,op,col){cap.innerHTML=html;cap.style.opacity=op;}};
 
 window.FILM={manual:false,st,cam,ctl,CV,CVG,parts,fin,R,M,A,

@@ -1,0 +1,524 @@
+# Copione del video sull'ibrido Toyota: è la fonte del testo. storyboard.py lo impagina.
+#
+# Per ogni sequenza: capitolo, titolo, media (immagini senza estensione, video .mp4, presi da
+# build/ibrido-toyota/storyboard/img/), voce (testo parlato), inquadrature (vista 2D/3D,
+# azione, etichetta a schermo), note (fonti, fasce, cose da fare).
+titolo: Come funziona l'ibrido Toyota
+da_fare:
+- >-
+  Mappa di rendimento a colori dai dati EPA del Toyota A25A-FKS, con i punti calcolati sul ciclo WLTC
+  (servono due file da scaricare dal PC).
+- >-
+  Animazione della frizione e grafico velocità–giri con le rette delle cinque marce.
+- Leva fantasma per il caso «MG1 bloccato» nella partenza elettrica.
+- Modello 3D e disegno 2D del motore Atkinson del 1887.
+- >-
+  Sezione trasversale del cilindro con condotti e fasatura, per Miller ed EGR.
+- Brevetto TRW ridisegnato nello stile del video.
+- Schermate di capitolo con il font definitivo.
+- Versione inglese del copione, dopo l'approvazione di quella italiana.
+sequenze:
+- capitolo: Introduzione
+  titolo: Apertura
+  media:
+  - hero
+  voce: >-
+    Quando si pensa a una Toyota Yaris, si pensa a un'auto semplice ed economica. Eppure sotto il cofano
+    di una Yaris ibrida c'è una delle trasmissioni più ingegnose dell'automobile moderna. Non ha marce,
+    non ha frizione. Con pochi ingranaggi e due motori elettrici permette al motore a benzina di lavorare
+    quasi sempre dove consuma meno. È un esempio di come un'idea semplice, applicata bene, diventi una
+    soluzione elegante. In questo video vediamo com'è fatta, come funziona e perché si è arrivati proprio
+    a questa soluzione.
+  inquadrature:
+  - vista: 3D
+    azione: Il gruppo completo in moto, la camera gira lenta e si avvicina.
+    etichetta: ''
+  - vista: 2D
+    azione: Schermata di capitolo con il titolo del video.
+    etichetta: Come funziona l'ibrido Toyota
+  note: Nessun numero.
+- capitolo: Il problema
+  titolo: 'L''auto normale: frizione e cambio'
+  media:
+  - conv3d
+  - convgb
+  - convsez
+  voce: >-
+    Partiamo da un'auto tradizionale. Il motore è collegato alle ruote attraverso una frizione e un cambio.
+    La frizione serve a separare il motore dalle ruote: così il motore può girare anche ad auto ferma,
+    può salire di giri in partenza, e si possono cambiare le marce. Il cambio sceglie il rapporto tra
+    i giri del motore e quelli delle ruote. Dentro ci sono due alberi e una coppia di ingranaggi per ogni
+    marcia. I sincronizzatori collegano all'albero la coppia scelta. In sezione si vede che, una volta
+    inserita la marcia, il collegamento è rigido: il regime del motore dipende solo dalla velocità. In
+    terza, a cinquanta all'ora, il motore gira per forza intorno ai duemiladuecento giri. Le marce sono
+    cinque, sei, a volte otto. Sono comunque un numero finito, e a una certa velocità i regimi possibili
+    sono pochi.
+  inquadrature:
+  - vista: 3D
+    azione: Motore con volano, frizione e cambio a 5 marce, carter trasparente.
+    etichetta: motore · frizione · cambio
+  - vista: 3D
+    azione: >-
+      Primo piano sulla frizione: il pedale si preme, lo spingidisco si allontana e il disco si ferma
+      mentre il motore continua a girare.
+    etichetta: frizione
+  - vista: 3D
+    azione: >-
+      Dentro il cambio: due alberi, cinque coppie di ingranaggi. Il manicotto del sincronizzatore si sposta
+      e inserisce la terza.
+    etichetta: sincronizzatore
+  - vista: 2D
+    azione: >-
+      Lo stesso gruppo in sezione. Si illumina il percorso del moto dall'albero motore alle ruote.
+    etichetta: ''
+  - vista: 2D
+    azione: >-
+      Grafico velocità–giri: cinque rette, una per marcia. A 50 km/h si possono scegliere solo pochi regimi.
+    etichetta: 3ª · 50 km/h → 2.200 giri
+  note: >-
+    Cambio illustrativo con rapporti tipici (fascia D). 2.200 giri: calcolo in appendice, «Il cambio manuale
+    del video». Da fare: animazione della frizione e grafico velocità–giri.
+- capitolo: Il problema
+  titolo: Dove il motore rende
+  media:
+  - bsfc
+  voce: >-
+    Perché è un problema? Perché un motore a benzina non rende allo stesso modo in tutte le condizioni.
+    Questa è la sua mappa di rendimento: in orizzontale i giri, in verticale la coppia, cioè quanto il
+    motore sta spingendo. I colori dicono quanta parte dell'energia della benzina diventa lavoro. È un
+    motore Toyota a ciclo Atkinson da due litri e mezzo, misurato al banco dall'agenzia americana per
+    l'ambiente, l'EPA. Il rendimento migliore, vicino al quaranta per cento, sta in una zona piccola:
+    giri medi, carico alto. Questi punti sono un'auto normale, con cambio a cinque marce, che percorre
+    un ciclo di guida standard. Quasi tutti stanno in basso: si chiede poca potenza, il motore è poco
+    caricato e rende molto meno. La linea bianca è la linea di funzionamento ottimo: per ogni potenza
+    richiesta, il punto in cui il motore consuma meno. Per restarci sopra servirebbe un cambio con infiniti
+    rapporti. E servirebbe un modo di accumulare energia quando il motore lavora bene, per usarla quando
+    lavorerebbe male.
+  inquadrature:
+  - vista: 2D
+    azione: >-
+      Mappa di rendimento a colori (heatmap) con le curve di livello: giri in orizzontale, coppia in verticale.
+      La zona migliore si accende.
+    etichetta: rendimento
+  - vista: 2D
+    azione: 'Compare la fonte: motore Toyota A25A-FKS, dati EPA.'
+    etichetta: Toyota A25A-FKS · dati EPA
+  - vista: 2D
+    azione: >-
+      Si accendono i punti di un'auto normale su un ciclo di guida standard: quasi tutti in basso.
+    etichetta: auto con cambio a 5 marce · ciclo WLTC
+  - vista: 2D
+    azione: Si disegna la linea di funzionamento ottimo.
+    etichetta: linea di consumo minimo
+  note: >-
+    L'immagine attuale è una bozza illustrativa e va rifatta: mappa EPA dell'A25A-FKS a colori e punti
+    calcolati sul ciclo WLTC. Il motore non è quello della Prius e il video lo dice. Il rendimento dei
+    punti di città va detto solo dopo il calcolo. Metodo in appendice, «Mappa di efficienza e punti di
+    funzionamento».
+- capitolo: L'idea
+  titolo: Tre modi di fare un ibrido
+  media:
+  - arch
+  voce: >-
+    Un'auto ibrida aggiunge una batteria e uno o più motori elettrici. Ci sono tre modi principali di
+    collegarli. Nell'ibrido in serie il motore a benzina non tocca mai le ruote: muove un generatore,
+    e le ruote le muove solo il motore elettrico. Il motore termico può lavorare sempre nel punto migliore,
+    ma tutta l'energia passa due volte per una conversione elettrica, e ogni conversione costa qualcosa.
+    È la strada di Nissan con e-Power. Nell'ibrido parallelo motore termico e motore elettrico spingono
+    insieme attraverso un cambio tradizionale: niente doppia conversione, ma il motore resta legato alle
+    marce. La terza strada è la ripartizione di potenza. Una parte dell'energia va alle ruote per via
+    meccanica, senza conversioni. L'altra passa per la via elettrica e serve a regolare il regime del
+    motore. È quello che fa Toyota.
+  inquadrature:
+  - vista: 2D
+    azione: >-
+      Tre schemi affiancati; si accende il primo con il flusso di potenza animato.
+    etichetta: serie · Nissan e-Power
+  - vista: 2D
+    azione: Si accende il secondo.
+    etichetta: parallelo
+  - vista: 2D
+    azione: >-
+      Si accende il terzo: la potenza si divide in due strade, una meccanica e una elettrica.
+    etichetta: a ripartizione · Toyota
+  note: >-
+    Schema a ripartizione corretto: MG1, MG2 e batteria collegati dall'inverter; MG2 sulla stessa uscita
+    della via meccanica. Da discutere insieme. Esempi di architettura: fascia B.
+- capitolo: L'idea
+  titolo: Storia della trasmissione
+  media:
+  - timeline
+  voce: >-
+    L'idea non nasce in Giappone. Nel 1971, negli Stati Uniti, tre ingegneri della TRW, Baruch Berman,
+    George Gelb e Neal Richardson, brevettano una trasmissione elettromeccanica: un rotismo epicicloidale
+    che collega motore, generatore e motore elettrico. La costruiscono, la provano al banco e la presentano
+    alla SAE. Nessuna casa automobilistica la adotta. Vent'anni dopo, nel 1993, Toyota avvia il progetto
+    G21, l'auto per il ventunesimo secolo. All'inizio l'obiettivo è un'auto tradizionale molto efficiente.
+    Nel novembre del 1994 la direzione alza l'asticella: dev'essere un'ibrida, e deve consumare la metà.
+    Nel dicembre del 1997 esce la prima Prius, e il cuore del sistema è proprio un epicicloidale tra il
+    motore e due motori-generatori. Nel 2009 la terza generazione aggiunge un secondo epicicloidale per
+    MG2. Nel 2012 lo stesso schema, più compatto, arriva sulla Yaris: la prima utilitaria full hybrid
+    d'Europa.
+  inquadrature:
+  - vista: 2D
+    azione: >-
+      Linea del tempo dal 1971 al 2012. Zoom sul brevetto TRW ridisegnato nello stile del video.
+    etichetta: US 3.566.717 · 1971
+  - vista: 2D
+    azione: Toyota G21 e la prima Prius.
+    etichetta: '1997'
+  - vista: 3D
+    azione: Il ripartitore isolato ruota lento.
+    etichetta: ''
+  note: >-
+    Fonti in appendice, «Storia: dal brevetto TRW alla Prius» (fascia A). Il brevetto va ridisegnato:
+    non si mostra l'originale.
+- capitolo: Il sistema Toyota
+  titolo: Il sistema smontato e come si collega
+  media:
+  - seq07.mp4
+  voce: >-
+    Questo è il sistema della Prius di terza generazione, il più documentato. Smontiamolo. Il motore a
+    benzina, un quattro cilindri da un litro e otto. Al posto del volano e della frizione c'è uno smorzatore
+    torsionale: assorbe le vibrazioni del motore, ma non lo stacca mai dalle ruote. Una frizione qui non
+    serve. Poi MG1, il primo motore-generatore. Il ripartitore di potenza, il rotismo epicicloidale. La
+    sua corona fa parte di un pezzo unico con la ruota di rinvio e con la corona del riduttore di MG2.
+    Il riduttore di MG2, con il portatreno fisso. MG2, il motore di trazione. E sotto, rinvio e coppia
+    finale portano il moto al differenziale. Ora vediamo come si collegano. Il motore è collegato al portatreno,
+    che porta i quattro satelliti. MG1 è collegato al sole, l'ingranaggio al centro. La corona, l'anello
+    esterno, è collegata a MG2 e alle ruote. Tre alberi legati da un solo rotismo. Il risultato è che
+    il regime del motore non è più imposto dalla velocità delle ruote: lo decide il sistema, regolando
+    MG1.
+  inquadrature:
+  - vista: 3D
+    azione: Il gruppo si smonta. Ogni pezzo si illumina quando viene nominato.
+    etichetta: >-
+      motore · smorzatore · MG1 · ripartitore · corona · riduttore MG2 · MG2 · rinvio
+  - vista: 3D
+    azione: Si richiude a metà. Motore e portatreno diventano verdi.
+    etichetta: motore → portatreno
+  - vista: 3D
+    azione: MG1 e sole diventano azzurri.
+    etichetta: MG1 → sole
+  - vista: 3D
+    azione: Corona, MG2 e uscita diventano viola.
+    etichetta: corona → MG2 e ruote
+  - vista: 3D
+    azione: Le ruote girano costanti mentre il regime del motore sale.
+    etichetta: il regime del motore non dipende dalle ruote
+  note: >-
+    Questa sequenza è già montata come prova, senza voce. I tempi vanno allungati sulla voce: la voce
+    dura circa 55 secondi, la prova 37.
+- capitolo: Il sistema Toyota
+  titolo: 'Dal 3D al 2D: il ripartitore e la leva'
+  media:
+  - psd
+  - pA
+  - pB
+  voce: >-
+    Per capire come, passiamo al disegno. Questo è il ripartitore visto di fronte: trenta denti sul sole,
+    ventitré su ogni satellite, settantotto sulla corona. Ogni ingranamento, da solo, è semplice. Tra
+    sole e satellite i giri stanno nel rapporto inverso dei denti, e lo stesso vale tra satellite e corona.
+    La complicazione è che i satelliti, nel frattempo, girano anche intorno al sole, trascinati dal portatreno.
+    Mettendo insieme le due relazioni, il satellite sparisce. Resta una sola equazione tra i tre alberi:
+    trenta volte i giri di MG1, più settantotto volte quelli della corona, fa centootto volte i giri del
+    motore. Questa equazione dice che il regime del motore è una media pesata degli altri due. E una media
+    pesata si disegna così: tre aste verticali, una per albero, con i tre punti sempre allineati su una
+    retta. È il diagramma a leva. L'altezza di ogni punto è la velocità: sopra la linea si gira in avanti,
+    sotto all'indietro. Le distanze tra le aste rispettano i denti, settantotto a trenta. Da qui in avanti
+    useremo due viste: la leva accanto agli ingranaggi, per capire, e i quattro contagiri sotto il modello
+    3D, per vedere tutto il sistema in un colpo d'occhio.
+  inquadrature:
+  - vista: 3D→2D
+    azione: >-
+      La camera si mette di fronte al ripartitore e il modello si dissolve nel disegno.
+    etichetta: ''
+  - vista: 2D
+    azione: >-
+      Si accende l'ingranamento sole–satellite, poi satellite–corona, con i numeri di denti.
+    etichetta: 30 · 23 · 78
+  - vista: 2D
+    azione: Le due relazioni si fondono in una sola equazione.
+    etichetta: 30·ω(MG1) + 78·ω(corona) = 108·ω(motore)
+  - vista: 2D
+    azione: 'Accanto compare la leva: tre aste, tre punti allineati.'
+    etichetta: MG1 · motore · corona
+  - vista: 3D
+    azione: Sotto il modello compaiono i quattro contagiri.
+    etichetta: MG1 · motore · ruote · MG2
+  note: >-
+    Dimostrazione completa in appendice, «Dai denti alla leva» e «Il diagramma a leva» (fascia A).
+- capitolo: I modi di funzionamento
+  titolo: 'Da fermo: avviamento e ricarica'
+  media:
+  - m_avvio
+  - m_ricarica
+  - ricarica3d
+  voce: >-
+    Cominciamo con l'auto ferma. Le ruote sono ferme, quindi è ferma anche la corona: il suo punto sulla
+    leva resta sullo zero. Per accendere il motore, MG1 fa da motorino di avviamento. Fa girare il sole
+    in avanti, e la leva, ruotando intorno alla corona ferma, porta il motore a mille giri. Niente motorino
+    separato, niente scossoni. Una volta acceso, se la batteria è scarica, la situazione si rovescia.
+    Ora è il motore a spingere, e MG1 lo frena lavorando da generatore. L'auto resta ferma, il motore
+    lavora a un regime efficiente e la batteria si carica.
+  inquadrature:
+  - vista: 2D
+    azione: Leva con la corona ferma sullo zero. MG1 sale e trascina il motore.
+    etichetta: avviamento · MG1 +3.600 giri, motore 1.000
+  - vista: 2D
+    azione: 'Le frecce di coppia si invertono: il motore spinge, MG1 frena.'
+    etichetta: ricarica · motore 1.200, MG1 +4.320
+  - vista: 3D
+    azione: 'Vista 3D con i contagiri: ruote ferme, motore e MG1 in moto.'
+    etichetta: ''
+  note: >-
+    Regimi d'esempio (D); rapporti dai denti (A). Tabella in appendice, «Modi di funzionamento».
+- capitolo: I modi di funzionamento
+  titolo: Partenza in elettrico
+  media:
+  - m_partenza
+  - m_citta
+  voce: >-
+    Adesso partiamo in elettrico. Spinge solo MG2, collegato alla corona, e la corona comincia a girare
+    in avanti. Ma c'è un problema. Se MG1 restasse fermo, la leva ruoterebbe intorno al suo punto, e il
+    motore sarebbe costretto a girare insieme alle ruote. Noi invece lo vogliamo spento e fermo. La soluzione
+    è lasciare MG1 libero. La leva ruota intorno al punto del motore, che resta a zero, e MG1 gira all'indietro,
+    a vuoto, più di due volte e mezza più veloce della corona. A cinquanta all'ora la corona fa circa
+    millequattrocento giri, MG1 meno tremilaseicento. MG1 non spinge e non frena: gira e basta.
+  inquadrature:
+  - vista: 2D
+    azione: >-
+      La corona comincia a salire. Una leva fantasma mostra cosa succederebbe con MG1 bloccato: il motore
+      trascinato.
+    etichetta: MG1 fermo → motore trascinato
+  - vista: 2D
+    azione: >-
+      La leva vera ruota intorno al punto del motore, che resta a zero. MG1 scende sotto la linea.
+    etichetta: MG1 = −2,6 × corona
+  - vista: 3D
+    azione: Vista 3D con i contagiri a 50 km/h.
+    etichetta: 50 km/h · MG1 −3.635
+  note: 'Da fare: la leva fantasma del caso con MG1 bloccato.'
+- capitolo: I modi di funzionamento
+  titolo: Retromarcia
+  media:
+  - m_retro
+  - retro3d
+  voce: >-
+    E la retromarcia? In questa trasmissione non esiste una marcia indietro. MG2 gira semplicemente al
+    contrario. Il motore resta spento e fermo, e MG1 gira in avanti, a vuoto. Se la batteria è scarica,
+    il motore si accende e MG1 produce la corrente che serve a MG2.
+  inquadrature:
+  - vista: 2D
+    azione: La corona scende sotto lo zero, il motore resta a zero, MG1 sale.
+    etichetta: retromarcia
+  - vista: 3D
+    azione: MG2 e ruote girano al contrario, motore fermo.
+    etichetta: ''
+  note: >-
+    Funzionamento in retromarcia: manuale Toyota citato dagli utenti (fascia B).
+- capitolo: I modi di funzionamento
+  titolo: Il limite dell'elettrico
+  media:
+  - m_limite
+  - m_avvioforz
+  voce: >-
+    Più si va veloci a motore spento, più MG1 gira forte all'indietro. Ogni macchina elettrica ha una
+    velocità massima, e MG1 non fa eccezione. Sulla Prius di terza generazione, intorno ai settantacinque
+    all'ora, il sistema mette in rotazione il motore, anche senza iniettare benzina. Sulla leva si vede
+    bene: alzando il punto del motore, il punto di MG1 risale verso lo zero. Per questo, oltre una certa
+    velocità, un ibrido Toyota non può viaggiare con il motore del tutto fermo.
+  inquadrature:
+  - vista: 2D
+    azione: 'La velocità sale: il punto di MG1 scende sempre di più.'
+    etichetta: 74 km/h · MG1 −5.380
+  - vista: 2D
+    azione: >-
+      Il motore viene messo in rotazione: il punto del motore sale e MG1 risale verso lo zero.
+    etichetta: motore 1.000 · MG1 −1.780
+  note: >-
+    Soglia di 46 mph riferita dagli utenti (fascia B/C). Sulla Yaris va misurata con l'OBD2. Appendice,
+    «Limiti di MG1».
+- capitolo: I modi di funzionamento
+  titolo: Il gas comanda il regime
+  media:
+  - m_crociera
+  - clip_gas.mp4
+  - m_max
+  voce: >-
+    Ora il caso più comune: si viaggia, e il motore lavora. In crociera, a novanta all'ora, il motore
+    gira lento, intorno ai milleseicento giri, e MG1 è quasi fermo. Con MG1 quasi fermo, la potenza passa
+    quasi tutta per via meccanica, attraverso gli ingranaggi, senza perdite di conversione. Ora premiamo
+    l'acceleratore. In un'auto normale servirebbe una marcia più bassa. Qui la centralina alza il regime
+    del motore. Per farlo regola quanto MG1 frena il sole: la leva si inclina, il punto del motore sale,
+    e la corona, quindi l'auto, continua alla stessa velocità. MG1, girando in avanti e frenando, produce
+    corrente. Quella corrente va a MG2, che la restituisce alle ruote come spinta. È un cambio continuo,
+    comandato elettricamente: il motore può salire lungo la linea di rendimento ottimo che abbiamo visto
+    prima. Quando si chiede tutto, il motore arriva a cinquemiladuecento giri, la sua potenza massima,
+    e la batteria aggiunge spinta attraverso MG2.
+  inquadrature:
+  - vista: 2D
+    azione: >-
+      Crociera: MG1 vicino allo zero, quasi tutta la potenza passa dagli ingranaggi.
+    etichetta: 90 km/h · motore 1.600 · MG1 −783
+  - vista: 2D
+    azione: >-
+      Si preme l'acceleratore: il punto del motore sale, la corona resta ferma alla stessa velocità.
+    etichetta: motore 1.600 → 3.200
+  - vista: 3D
+    azione: >-
+      Contagiri: il motore sale, le ruote restano costanti, MG1 sale, MG2 spinge.
+    etichetta: ''
+  - vista: 2D
+    azione: Massima accelerazione.
+    etichetta: 5.200 giri · potenza massima
+  note: >-
+    5.200 giri: potenza massima del 2ZR-FXE (fascia B). Gli altri regimi sono esempi (D).
+- capitolo: I modi di funzionamento
+  titolo: 'Alta velocità: il ricircolo'
+  media:
+  - m_ricircolo
+  voce: >-
+    C'è però un caso in cui questo schema rende meno. In autostrada, a centocinquanta all'ora, la corona
+    gira così veloce che, per tenere il motore a un regime moderato, MG1 deve girare all'indietro. Ma
+    deve continuare a reggere la spinta del motore. Girando all'indietro e frenando, MG1 non genera più:
+    consuma. La corrente la produce MG2, frenando la corona. Una parte della potenza fa un giro chiuso,
+    dalla corona a MG2, poi a MG1 e di nuovo agli ingranaggi, con le perdite di ogni conversione. È uno
+    dei motivi per cui gli ibridi a ripartizione rendono meglio in città che ad alta velocità.
+  inquadrature:
+  - vista: 2D
+    azione: A 150 km/h la corona è alta, il motore moderato, MG1 sotto lo zero.
+    etichetta: 150 km/h · MG1 −2.265
+  - vista: 2D
+    azione: 'Frecce di potenza: un anello chiuso tra corona, MG2, MG1 e ingranaggi.'
+    etichetta: ricircolo di potenza
+  note: >-
+    Spiegazione con i segni di coppia e velocità in appendice, «Modi di funzionamento».
+- capitolo: I modi di funzionamento
+  titolo: Frenata e modalità B
+  media:
+  - m_regen
+  - m_bmode
+  voce: >-
+    In frenata MG2 diventa un generatore: rallenta l'auto e ricarica la batteria, invece di scaldare i
+    freni. Ma la batteria è piccola. In una lunga discesa si riempie, e serve un altro modo di frenare.
+    È la modalità B. MG1 trascina il motore, senza benzina, a regimi alti: il motore pompa aria e assorbe
+    energia, come il freno motore di un'auto normale. Solo che qui il freno motore è costruito con l'elettronica.
+  inquadrature:
+  - vista: 2D
+    azione: 'La freccia della corona si inverte: MG2 frena e genera.'
+    etichetta: frenata rigenerativa
+  - vista: 2D
+    azione: 'Modalità B: MG1 trascina il motore in alto di giri, senza benzina.'
+    etichetta: B · motore 2.500
+  note: >-
+    Modalità B: utenti esperti (fascia B), da confermare su un manuale Toyota o con l'OBD2.
+- capitolo: Il motore
+  titolo: Il limite del ciclo Otto
+  media:
+  - sez
+  - pv
+  voce: >-
+    Resta l'ultimo pezzo: il motore a benzina. Torniamo alla sezione. Un motore normale lavora secondo
+    il ciclo Otto: aspira, comprime, scoppia, espande e scarica. Il suo rendimento teorico dipende da
+    una cosa sola, il rapporto di compressione: più si comprime la miscela, più lavoro si estrae dall'espansione.
+    Questo è il ciclo disegnato su pressione e volume, e l'area racchiusa è il lavoro. Il problema è che
+    in un motore Otto compressione ed espansione sono la stessa corsa. Per espandere di più bisogna comprimere
+    di più, e una miscela di benzina compressa troppo detona da sola, prima della scintilla. Così il rapporto
+    si ferma intorno a dieci, undici a uno, e una parte dell'energia esce ancora dallo scarico, in pressione.
+  inquadrature:
+  - vista: 3D→2D
+    azione: >-
+      Dal modello 3D si torna alla sezione del motore; i cilindri lavorano nell'ordine di accensione.
+    etichetta: ''
+  - vista: 2D
+    azione: >-
+      Diagramma pressione–volume del ciclo Otto; l'area racchiusa si riempie.
+    etichetta: ciclo Otto · area = lavoro
+  - vista: 2D
+    azione: >-
+      Il rapporto di compressione sale e compare il limite della detonazione.
+    etichetta: detonazione
+  note: >-
+    Diagramma in scala logaritmica su entrambi gli assi, da dichiarare a schermo. Calcolo in appendice,
+    «Cicli Otto, Atkinson e Miller» (ideale, fascia D).
+- capitolo: Il motore
+  titolo: 'Atkinson: la soluzione meccanica'
+  media:
+  - atkmech
+  - pv
+  voce: >-
+    Alla fine dell'Ottocento l'inglese James Atkinson ebbe un'idea: comprimere poco ed espandere molto.
+    Nel suo motore del 1887 un leveraggio tra la biella e l'albero fa compiere al pistone quattro corse
+    di lunghezza diversa in un solo giro: corte in aspirazione e compressione, lunga in espansione. Sul
+    diagramma il ciclo si allunga a destra, e quest'area in più è lavoro che il ciclo Otto butta via.
+    Il problema è la meccanica. Leve, perni e masse in movimento alternato rendono il motore complicato,
+    delicato e costoso. Il motore di Atkinson non si diffuse, e i motori a leveraggio sono rimasti, fino
+    a oggi, prototipi di ricerca.
+  inquadrature:
+  - vista: 3D
+    azione: >-
+      Modello 3D del motore Atkinson «Cycle» del 1887: il leveraggio tra biella e albero in movimento.
+    etichetta: Atkinson · 1887
+  - vista: 2D
+    azione: Lo stesso meccanismo in 2D, con le quattro corse di lunghezza diversa.
+    etichetta: compressione corta · espansione lunga
+  - vista: 2D
+    azione: 'Sul diagramma il ciclo si allunga a destra: l''area in più si accende.'
+    etichetta: espansione in più
+  note: >-
+    Da fare: modello 3D e disegno 2D del meccanismo, dal brevetto US 367.496. Fonti in appendice.
+- capitolo: Il motore
+  titolo: 'Miller: la stessa idea con le valvole'
+  media:
+  - atk
+  - egr
+  voce: >-
+    Lo stesso risultato si può ottenere con un motore normale. È l'idea che negli anni Cinquanta l'americano
+    Ralph Miller applicò ai motori: chiudere in ritardo la valvola di aspirazione. Il pistone risale,
+    ma la valvola è ancora aperta. Una parte della miscela torna nel collettore, e la compressione vera
+    comincia solo dopo. L'espansione, invece, usa tutta la corsa. Nel motore Toyota il rapporto geometrico
+    è tredici a uno: in espansione si sfrutta tutto, in compressione molto meno. Toyota lo chiama ciclo
+    Atkinson, ma è questa versione con le valvole. Nessun leveraggio, nessun costo in più: basta la fasatura.
+    Il prezzo è che nel cilindro entra meno miscela, quindi il motore ha meno potenza per litro. Lo stesso
+    un litro e otto dà circa cento chilowatt sulla Corolla a benzina e settantatré sulla Prius. Il un
+    litro e mezzo della Yaris passa da ottanta chilowatt nella versione a benzina a cinquantaquattro in
+    quella ibrida. Per questo gli ibridi Toyota usano cilindrate un po' più grandi di quanto ci si aspetterebbe:
+    si sacrifica potenza per avere più rendimento, e la spinta che manca ai bassi regimi la mette MG2.
+    In più, una parte dei gas di scarico viene raffreddata e rimandata in aspirazione: è l'EGR raffreddato.
+    Con meno aria fresca da aspirare, la farfalla resta più aperta e il motore fatica meno a respirare.
+    Tutto insieme, il motore della Prius arriva a trasformare in lavoro fino al quaranta per cento dell'energia
+    della benzina.
+  inquadrature:
+  - vista: 2D
+    azione: >-
+      Zoom sul cilindro in compressione: la valvola di aspirazione è ancora aperta e la miscela torna
+      nel collettore.
+    etichetta: chiusura ritardata dell'aspirazione
+  - vista: 2D
+    azione: Confronto di potenza a parità di cilindrata.
+    etichetta: '1,8 L: ~100 kW Otto · 73 kW Atkinson'
+  - vista: 2D
+    azione: 'Circuito EGR: scarico, radiatore, aspirazione.'
+    etichetta: EGR raffreddato
+  note: >-
+    Da fare: sezione trasversale del cilindro con condotti e fasatura. Potenze e rendimento: fascia B,
+    tabella in appendice. Brevetto Miller da verificare.
+- capitolo: Chiusura
+  titolo: Chiusura
+  media:
+  - hero
+  voce: >-
+    Un rotismo epicicloidale, due motori elettrici e un motore pensato per rendere, non per spingere.
+    Niente marce, niente frizione: solo un vincolo tra tre alberi, sfruttato fino in fondo. I numeri di
+    questo video sono quelli della Prius di terza generazione, documentata da Toyota e dai laboratori
+    pubblici americani. Calcoli e fonti sono nel documento tecnico collegato. La Yaris usa lo stesso schema,
+    con numeri suoi. Il prossimo passo è misurarli davvero, sulla mia Yaris del 2018.
+  inquadrature:
+  - vista: 3D
+    azione: Il gruppo completo, la camera si allontana.
+    etichetta: ''
+  - vista: 2D
+    azione: Rimando al documento tecnico con calcoli e fonti.
+    etichetta: calcoli e fonti nel documento tecnico
+  note: ''

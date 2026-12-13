@@ -1,14 +1,14 @@
-import pickle, numpy as np, sys
-import os
-HERE=os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0,os.path.join(HERE,"..","..",".."))
+"""Ripartitore (epicicloidale THS) visto di fronte, profili veri, senza testo.
+
+    python3 2d/ripartitore.py   # -> build/ibrido-toyota/2d/ripartitore.html
+"""
+import numpy as np
 from shapely import affinity
-D=pickle.load(open(os.path.join(HERE,"..","models","gears.pkl"),"rb")); G=D["G"];Z=D["Z"];a1=D["a1"]
-FD=""  # font non usati: la tavola non ha testo
-FONTS=f"""@font-face{{font-family:'SG';font-weight:600;src:url('file://{FD}/space-grotesk/files/space-grotesk-latin-600-normal.woff2')}}
-@font-face{{font-family:'SG';font-weight:400;src:url('file://{FD}/space-grotesk/files/space-grotesk-latin-400-normal.woff2')}}
-@font-face{{font-family:'JB';font-weight:400;src:url('file://{FD}/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2')}}"""
-C=dict(eng='#8AA6C6',mg1='#4FC3FF',ring='#E6F2FF',mg2='#8F9BFF',fin='#B8C7D6',gnd='#5C7390',mute='#8FA5BE',bg='#050C18')
+from comune import OUT, gears
+from openmech.style.palette import BG, MUTE, GROUP
+D=gears(); G=D["G"];Z=D["Z"];a1=D["a1"]
+FONTS=""  # la tavola non ha testo
+C=dict(eng=GROUP["engine"],mg1=GROUP["mg1"],ring=GROUP["ring"],mg2=GROUP["mg2"],fin=GROUP["final"],gnd=GROUP["fixed"],mute=MUTE,bg=BG)
 def page(svg,title,sub):
     return f"""<html><head><meta charset="utf-8"><style>{FONTS}
 body{{margin:0;width:1920px;height:1080px;background:{C['bg']};background-image:radial-gradient(ellipse at 50% 45%,#0B1D38 0%,#050C18 70%);overflow:hidden;font-family:SG}}
@@ -37,7 +37,6 @@ from shapely.geometry import Point, Polygon
 from shapely.ops import unary_union
 pl=unary_union([Point(0,0).buffer(a1*0.55)]+[Point(a1*np.cos(t),a1*np.sin(t)).buffer(17) for t in th+np.arange(4)*np.pi/2]+[Polygon([(0,0),(a1*np.cos(t-.28),a1*np.sin(t-.28)),(a1*np.cos(t+.28),a1*np.sin(t+.28))]).buffer(7) for t in th+np.arange(4)*np.pi/2]).difference(Point(0,0).buffer(15))
 svg+=f'<path d="{path(pl,cx,cy,sc)}" fill="{C["eng"]}" fill-opacity=".10" stroke="{C["eng"]}" stroke-opacity=".7" stroke-width="2" stroke-dasharray="10 6" fill-rule="evenodd"/>'
-pr=th+(Z['p']/Z['r'])*0  # placeholder
 phr=th+np.pi*Z['p']/Z['r']+(Z['s']/Z['r'])*(th-ps)
 svg+=f'<path d="{path(G["ringP"],cx,cy,sc,phr)}" fill="{C["ring"]}" fill-opacity=".10" stroke="{C["ring"]}" stroke-width="1.6" fill-rule="evenodd" filter="url(#gl)"/>'
 svg+=f'<path d="{path(G["sun"],cx,cy,sc,ps)}" fill="{C["mg1"]}" fill-opacity=".14" stroke="{C["mg1"]}" stroke-width="1.6" fill-rule="evenodd" filter="url(#gl)"/>'
@@ -52,4 +51,4 @@ def callout(x0,y0,x1,y1,col,lines,anchor='start'):
         s+=T(x1+(12 if anchor=='start' else -12),y1-14+ k*0 if k==0 else y1+24+ (k-1)*30,sz,txt,c2 or col,anchor,fam)
     return s
 svg+='</svg>'
-open("ripartitore.html","w").write(page(svg,"",""))
+open(OUT/"ripartitore.html","w").write(page(svg,"",""))

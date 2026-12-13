@@ -1,47 +1,50 @@
-"""Costruisce i modelli usati dalle pagine 3D del video 01, prendendo i pezzi dalla libreria.
+"""Costruisce i modelli 3D di questo progetto prendendo i pezzi dalla libreria.
 
-Uscite (in questa cartella):
-- parts.gz.txt  trasmissione ibrida P410 + motore, nodi con i nomi che si aspettano
-                pages/vista.html, pages/pannello.html e film/film.html
-- conv.gz.txt   motore classico: volano, frizione, cambio a 5 marce, differenziale
-- gears.pkl     profili 2D degli ingranaggi per le scene 2D (scenes/ripartitore.py, viz.py)
-e ne copia i .gz.txt accanto alle pagine (pages/, film/), dove le pagine li cercano.
+    python3 projects/ibrido-toyota/models.py     (serve CadQuery: pip install -e ".[cad]")
 
-    python3 videos/01-la-yaris-senza-cambio/models/build_models.py
+Uscite in build/ibrido-toyota/ (fuori da git, si rigenerano in ~15 s):
+- parts.gz.txt  ibrido P410 + motore, nodi con i nomi che le pagine 3D si aspettano
+- conv.gz.txt   auto "normale": volano, frizione, cambio a 5 marce, differenziale
+- gears.pkl     profili 2D degli ingranaggi, per le scene 2D (2d/comune.py)
+I .gz.txt sono copiati anche in 3d/, accanto alle pagine che li caricano.
 """
 import pickle
 import shutil
 import sys
 from pathlib import Path
 
-import numpy as np
 import trimesh
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2]))
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
 
 from openmech.core.component import shade, write_glb          # noqa: E402
 from openmech.core.export import glb_to_gztxt                  # noqa: E402
-from openmech.cad.components import (piston, connecting_rod, crankshaft, engine_block, torsional_damper,  # noqa: E402
-                                     flywheel, clutch, manual_gearbox, final_drive)
-from openmech.cad.assemblies import ths2_p410, manual_drivetrain_5, engine_i4  # noqa: E402
+from openmech.cad.elements.involute import ext_gear            # noqa: E402
+from openmech.cad.engine import piston, connecting_rod, crankshaft, block, flywheel, inline4  # noqa: E402
+from openmech.cad.transmission import clutch, manual_gearbox, final_drive  # noqa: E402
+from openmech.cad.powertrain import ths2_p410, manual_5sp     # noqa: E402
+
+OUT = ROOT / "build" / "ibrido-toyota"
 
 
 def flat_glb(parts, name):
     sc = trimesh.Scene()
     for k, m in parts.items():
         sc.add_geometry(shade(m), node_name=k, geom_name=k)
-    write_glb(sc, HERE / name)
-    out = glb_to_gztxt(HERE / f"{name}.glb", HERE / f"{name}.gz.txt")
-    (HERE / f"{name}.glb").unlink()
+    OUT.mkdir(parents=True, exist_ok=True)
+    write_glb(sc, OUT / name)
+    out = glb_to_gztxt(OUT / f"{name}.glb", OUT / f"{name}.gz.txt")
+    (OUT / f"{name}.glb").unlink()
     return out
 
 
 def hybrid():
     C = ths2_p410.parts()
-    p = engine_i4.params_from_data("2zr-fxe")
+    p = inline4.params_from_data("2zr-fxe")
     pis = piston.build(bore=p["bore"])
-    blk = engine_block.build(bore=p["bore"], pitch=p["pitch"])
+    blk = block.build(bore=p["bore"], pitch=p["pitch"])
     mg1, mg2 = C["mg1"].parts, C["mg2"].parts
     dmp = C["damper"].parts
     parts = dict(
@@ -71,7 +74,7 @@ def conventional():
     parts.update(fin_p=fd.parts["pinion"], fin_r=fd.parts["ring"], diff=fd.parts["diff"],
                  flywheel=flywheel.build().parts["flywheel"],
                  cl_disc=cl.parts["disc"], cl_cover=cl.parts["cover"], cl_bearing=cl.parts["bearing"],
-                 case=manual_drivetrain_5.case_hull(gb.info["center_distance"], fd.info["center_distance"]))
+                 case=manual_5sp.case_hull(gb.info["center_distance"], fd.info["center_distance"]))
     return flat_glb(parts, "conv")
 
 
@@ -79,7 +82,6 @@ def gears_pkl(C):
     """Stesso formato del vecchio gears.pkl: G (profili), Z (denti), m (moduli), a1, a2."""
     meta = C["meta"]
     v, mdl = meta["v"], meta["mdl"]
-    from openmech.gears import ext_gear
     ps, rd = v["psd_teeth"], v["mg2_reducer_teeth"]
     cg, fdt = v["counter_gear_teeth"], v["final_drive_teeth"]
     G = dict(sun=C["psd"].info["_profiles"]["sun"], pin=C["psd"].info["_profiles"]["planet"], ringP=C["psd"].info["_profiles"]["ring"],
@@ -90,7 +92,7 @@ def gears_pkl(C):
              cd=cg["drive"], cv=cg["driven"], fp=fdt["pinion"], fr=fdt["ring"])
     D = dict(G=G, Z=Z, m=dict(m1=mdl["module_psd"], m2=mdl["module_mg2_reducer"], mc=mdl["module_counter"], mf=mdl["module_final"]),
              a1=C["psd"].params["center_distance"], a2=C["msr"].params["center_distance"])
-    (HERE / "gears.pkl").write_bytes(pickle.dumps(D))
+    (OUT / "gears.pkl").write_bytes(pickle.dumps(D))
 
 
 if __name__ == "__main__":
@@ -98,6 +100,5 @@ if __name__ == "__main__":
     b = conventional()
     gears_pkl(C)
     for f in (a, b):
-        for dst in (HERE.parent / "pages", HERE.parent / "film"):
-            shutil.copy(f, dst / f.name)
-    print("ok:", a.name, b.name, "gears.pkl")
+        shutil.copy(f, HERE / "3d" / f.name)
+    print("ok:", OUT)
