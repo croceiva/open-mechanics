@@ -1,84 +1,69 @@
 # open-mechanics
 
-Ingegneria meccanica open source, in italiano e in inglese. Ogni video del canale è costruito
-con pezzi riutilizzabili: modelli 3D parametrici, disegni 2D, cinematica e dati con le fonti.
-Il lavoro fatto per un video resta disponibile per i video successivi, come i mattoncini Lego.
+Ingegneria meccanica open source, in italiano e in inglese. Ogni progetto del canale è costruito
+con pezzi riutilizzabili: modelli 3D parametrici, cinematica, disegni 2D e dati con le fonti.
+Il lavoro fatto per un progetto resta pronto per il successivo, come i mattoncini Lego.
 
-*Open-source mechanical engineering videos (IT/EN). Everything here is reusable: parametric 3D
-parts that snap together through ports, 2D drawing primitives, kinematics and sourced data.*
-
-## Due livelli
-
-| Livello | Cartella | Cosa ci va |
-|---|---|---|
-| **Libreria** (riutilizzabile) | `openmech/`, `data/`, `viewer/`, `tools/` | Ciò che serve in più di un video: componenti 3D, assiemi, cinematica, stile, dati verificati |
-| **Video** (specifico) | `videos/NN-titolo/` | Storyboard, scene 2D, riprese, pagine e render di quel video |
-
-La regola: un pezzo entra nella libreria quando è sicuro che servirà ancora. Se c'è un dubbio
-resta nella cartella del video; quando un video successivo ne ha bisogno, lo si sposta nella
-libreria e il video lo importa da lì.
+*Open-source mechanical engineering (IT/EN): reusable parametric 3D parts, kinematics, 2D
+drawings and sourced data, plus one workbench folder per project.*
 
 ## Struttura
 
 ```
-openmech/                  libreria Python
-  core/                    Component, Port, Assembly (montaggio sulle porte), mesh, export GLB
-  gears/                   profili a evolvente veri, ingranaggi elicoidali, controllo di compenetrazione
-  kinematics/              Willis (epicicloidali), manovellismo, fasi degli ingranaggi
-  cad/components/          pezzi 3D parametrici: pistone, biella, albero, basamento, volano, ...
-  cad/assemblies/          assiemi: motore 4 cilindri, THS-II P410, trasmissione manuale
-  draw2d/                  disegni 2D in stile ologramma: diagramma a leva, contagiri, epicicloidale
-  style/                   palette, colori per gruppo, font
-  data.py                  lettura dei dati di data/
-data/                      dati con fascia di affidabilità (A-D) e fonti: motori, trasmissioni, veicoli
-viewer/                    runtime JS per le pagine 3D (caricamento, materiali, cinematica) + inspect.html
-tools/                     build_all.py (costruisce tutto), render.py (fotografa un modello)
-docs/catalog/              miniature dei componenti
-tests/                     cinematica contro i casi verificati, montaggio sulle porte
-videos/01-la-yaris-senza-cambio/   primo video: la trasmissione ibrida Toyota
+open-mechanics/
+├── openmech/            LIBRERIA: codice riutilizzabile, ordinato e stabile
+│   ├── cad/             pezzi 3D parametrici, a strati (ognuno usa solo quelli sotto)
+│   │   ├── elements/        1 · organi di macchina: ruote dentate, alberi
+│   │   ├── engine/          2 · motore: pistone, biella, albero, basamento, volano, assieme 4 cilindri
+│   │   ├── transmission/    2 · trasmissione: epicicloidale, frizione, cambio, finale
+│   │   ├── electric/        2 · macchine elettriche
+│   │   └── powertrain/      3 · gruppi completi: ibrido Toyota P410, auto con cambio manuale
+│   ├── kinematics/      equazioni del moto: Willis, THS, manovellismo, fasi degli ingranaggi
+│   ├── draw2d/          disegni 2D in stile ologramma
+│   ├── style/           palette e font del canale
+│   ├── core/            il meccanismo Lego (porte, montaggio, export) e la lettura di data/
+│   ├── viewer/          pagina per vedere un pezzo 3D nel browser
+│   └── tools/           build (genera tutti i pezzi) e render (foto di un pezzo)
+├── data/                DATI: un JSON per motore, trasmissione, veicolo; ogni numero ha fascia e fonte
+├── projects/            BANCHI DI LAVORO: una cartella per progetto, qui si sperimenta
+│   └── ibrido-toyota/       come funziona la trasmissione ibrida Toyota (primo video)
+└── tests/               controlli automatici: cinematica e montaggio
 ```
 
-## Come si monta un motore con i mattoncini
+Le due regole che tengono in ordine il repository:
 
-```python
-from openmech.cad.components import piston, connecting_rod, crankshaft
-from openmech.core.component import Assembly, mate_transform
+1. **La libreria non conosce i progetti.** Un progetto importa da `openmech/` e legge da
+   `data/`; mai il contrario. Un pezzo nasce nel progetto e passa nella libreria quando un
+   secondo progetto ne ha bisogno.
+2. **Nel repository solo sorgenti.** Modelli GLB, tavole, foto e video si rigenerano e finiscono
+   in `build/`, che git ignora.
 
-crank = crankshaft.build(stroke=88.3)          # albero a gomiti, 4 cilindri
-rod = connecting_rod.build(length=142)
-pis = piston.build(bore=80.5)
-
-asm = Assembly("prova")
-asm.add("crank", crank)
-asm.mate("rod_1", rod, "big_end", to=("crank", "crankpin_1"))   # biella sul perno
-asm.export("build/prova")                                        # GLB + manifesto JSON
-```
-
-L'assieme `engine_i4` fa questo per tutti i cilindri e mette pistoni e bielle nella posizione
-giusta per qualunque angolo di manovella (`engine_i4.pose`). Ogni componente dichiara le sue
-**porte** (origine, asse, riferimento angolare): un pezzo nuovo si monta su uno esistente
-facendo coincidere due porte, senza conoscerne la geometria.
-
-## Uso
+## Come si usa
 
 ```bash
-pip install --break-system-packages -e ".[cad,render,dev]"   # CadQuery serve solo ai pezzi del motore
-cd tools && npm install && cd ..                              # three.js per i render locali
-python3 tools/build_all.py --thumbs                           # tutti i pezzi in build/ e le miniature
-python3 tools/render.py build/components/piston.glb piston.png --az 60
+pip install --break-system-packages -e ".[cad,media,dev]"
+cd openmech/viewer && npm install && cd ../..      # three.js in locale, per foto e riprese
+python3 -m openmech.tools.build                     # tutti i pezzi in build/cad/
 python3 -m pytest -q tests
 ```
 
-Per vedere un pezzo nel browser: `python3 -m http.server` dalla radice del repository e
-`http://localhost:8000/viewer/inspect.html?src=../build/components/piston.glb`
-(cursore per l'esploso, casella per mostrare le porte).
+Vedere un pezzo: `python3 -m http.server` dalla radice e aprire
+`http://localhost:8000/openmech/viewer/inspect.html?src=../../build/cad/engine/piston.glb`.
 
-## Affidabilità dei dati
+Montare un motore con i mattoncini:
 
-Ogni numero in `data/` ha una fascia: **A** fonte primaria (costruttore, laboratori pubblici),
-**B** fonti secondarie coerenti, **C** da calibrare con misure (es. OBD2), **D** illustrativo o
-plausibile. Nei video si dichiara sempre cosa è A e cosa è D. Vedi `data/README.md`.
+```python
+from openmech.cad.engine import piston, connecting_rod, crankshaft
+from openmech.core.component import Assembly
 
-## Catalogo
+asm = Assembly("prova")
+asm.add("crank", crankshaft.build(stroke=88.3))
+asm.mate("rod_1", connecting_rod.build(length=142), "big_end", to=("crank", "crankpin_1"))
+asm.export("build/prova")                           # GLB + manifesto JSON
+```
 
-Vedi [`openmech/cad/CATALOG.md`](openmech/cad/CATALOG.md).
+## Dove guardare
+
+- Catalogo dei pezzi 3D: [`openmech/cad/CATALOG.md`](openmech/cad/CATALOG.md)
+- Formato dei dati e fasce di affidabilità A-D: [`data/README.md`](data/README.md)
+- Un progetto: il suo `README.md` (stato, cosa usa dalla libreria, come rigenerare tutto)

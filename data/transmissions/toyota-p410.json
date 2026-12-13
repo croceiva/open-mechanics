@@ -8,7 +8,7 @@
   "final_drive_teeth":  {"v": {"pinion": 24, "ring": 77}, "band": "A", "src": ["ornl-2010-prius"]},
   "ring_to_wheel_ratio":{"v": 3.267, "band": "A", "src": [], "note": "calcolato: 55/54 x 77/24"},
   "mg2_max_rpm":        {"v": 13900, "band": "A", "src": ["toyota-evs24"]},
-  "ev_forced_start_kmh":{"v": 74, "band": "C", "src": ["forum-priuschat"], "note": "circa 46 mph: il motore viene trascinato per non mandare MG1 in sovravelocità"}
+  "ev_forced_start_kmh":{"v": 74, "band": "B", "src": ["forum-priuschat"], "verify": true, "note": "circa 46 mph: il motore viene trascinato per non mandare MG1 in sovravelocità"}
  },
  "model": {
   "_note": "Valori scelti per il modello 3D: non documentati (fascia D) ma coerenti con gli interassi.",

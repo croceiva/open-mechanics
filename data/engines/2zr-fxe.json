@@ -16,7 +16,7 @@
   "technologies":       {"v": ["ciclo Atkinson/Miller (chiusura ritardata aspirazione)", "EGR raffreddato", "pompa dell'acqua elettrica"], "band": "A", "src": ["sae-2009-01-1061"]}
  },
  "efficiency_map": {
-  "status": "manca una mappa misurata: nel video 01 c'è solo una forma indicativa (fascia D) tarata su max_torque, max_power e peak_efficiency",
+  "status": "manca una mappa misurata: nel progetto ibrido-toyota c'è solo una forma indicativa (fascia D) tarata su max_torque, max_power e peak_efficiency",
   "todo": "sostituire con dati misurati (es. mappe EPA/ORNL) appena disponibili"
  }
 }

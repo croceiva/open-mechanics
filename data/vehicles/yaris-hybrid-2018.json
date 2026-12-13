@@ -1,10 +1,10 @@
 {
  "id": "yaris-hybrid-2018",
- "name": "Toyota Yaris Hybrid 2018 (l'auto di Federico)",
+ "name": "Toyota Yaris Hybrid 2018 (vettura di riferimento per le misure OBD2)",
  "engine": "1nz-fxe", "transmission": "toyota-p510",
  "values": {
   "ev_speed_limit_kmh": {"v": 50, "band": "B", "src": [], "note": "circa; la Yaris 2020+ (altro sistema) arriva a 130"},
-  "launch_year": {"v": 2012, "band": "C", "src": [], "note": "da verificare con una fonte Toyota"}
+  "launch_year": {"v": 2012, "band": "B", "src": [], "verify": true, "note": "da verificare con una fonte Toyota"}
  },
  "todo": "Calibrazione con log OBD2 della vettura reale (fascia C finché non fatta)."
 }
