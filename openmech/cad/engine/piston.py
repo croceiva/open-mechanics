@@ -136,6 +136,6 @@ def build(**kw) -> Component:
 
 
 def legacy_mesh(c: Component):
-    """Pistone con le fasce in un'unica mesh: il nodo 'piston' delle pagine del video 01."""
+    """Pistone con le fasce in un'unica mesh: il nodo 'piston' delle pagine del progetto ibrido-toyota."""
     import trimesh
     return trimesh.util.concatenate([c.parts[k] for k in ("piston", "ring_top", "ring_second", "ring_oil")])

@@ -5,8 +5,8 @@
   satellite all'interasse di lavoro: lo spostamento di profilo richiesto viene da sé.
 - Dente 0 centrato sull'angolo 0 (da +Y verso +Z quando il profilo è estruso lungo X).
 
-Origine: modello della trasmissione Prius P410 (video 01). Controllo di compenetrazione
-0,000 mm² su sei coppie in 24 posizioni (vedi openmech.gears.check).
+Origine: modello della trasmissione Prius P410 (progetto ibrido-toyota). Controllo di compenetrazione
+0,000 mm² su sei coppie in 24 posizioni (vedi openmech.cad.elements.interference).
 """
 import numpy as np
 from shapely.geometry import Polygon, Point

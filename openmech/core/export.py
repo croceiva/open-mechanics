@@ -15,7 +15,7 @@ BUILD = Path(os.environ.get("OPENMECH_BUILD", ROOT / "build"))
 
 def glb_to_gztxt(glb_path, out_path=None):
     """GLB -> gzip + base64 in un file di testo (gli artifact non pubblicano .glb).
-    Nel browser si decodifica con DecompressionStream (vedi viewer/om-loader.js).
+    Nel browser si decodifica con DecompressionStream (vedi openmech/viewer/om-loader.js).
     Per riavere il GLB: base64 -d file.gz.txt | gunzip > file.glb"""
     glb_path = Path(glb_path)
     out_path = Path(out_path or glb_path.with_suffix(".gz.txt"))

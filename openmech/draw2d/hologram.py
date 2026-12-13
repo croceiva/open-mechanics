@@ -3,9 +3,11 @@
     from openmech.draw2d import page, T
     html = page(svg_string)          # fondo, alone, glow (#gl, #gl2), frecce (#ah), scanline
 """
-from ..style.palette import BG, BG_GLOW, INK, FONT_FILES
+from ..style.palette import BG, BG_GLOW, INK, MUTE, OK, GROUP, FONT_FILES
 
-C = dict(eng="#8AA6C6", mg1="#4FC3FF", ring="#E6F2FF", mg2="#8F9BFF", gnd="#5C7390", fin="#B8C7D6", mute="#8FA5BE", ok="#7CF2B8")
+# nomi brevi usati nei disegni, stessi colori di style.palette.GROUP
+C = dict(eng=GROUP["engine"], mg1=GROUP["mg1"], ring=GROUP["ring"], mg2=GROUP["mg2"], gnd=GROUP["fixed"],
+         fin=GROUP["final"], mute=MUTE, ok=OK)
 
 
 def css(w=1920, h=1080):

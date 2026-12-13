@@ -11,10 +11,11 @@ import numpy as np
 import trimesh
 from shapely.geometry import Point
 
-from ... import data
+from ...core import data
 from ...core.component import Component, Port
 from ...core.mesh import cyl_x, concat
-from ...gears import ext_gear, gear_mesh
+from ..elements.involute import ext_gear
+from ..elements.helical import gear_mesh
 
 DEFAULTS = dict(normal_module=2.5, beta_deg=25.0, width=18.0,
                 x={"1": 150.0, "2": 118.0, "3": 62.0, "4": 30.0, "5": 215.0},

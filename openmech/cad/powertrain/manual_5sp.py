@@ -1,15 +1,16 @@
 """Auto "normale": motore 2ZR-FXE, volano, frizione, cambio manuale a 5 marce, riduzione
-finale e differenziale (stesso stile della trasmissione ibrida, per il confronto nel video 01).
+finale e differenziale (stesso stile della trasmissione ibrida, per il confronto nel progetto ibrido-toyota).
 Layout come nel modello del video: volano a x=-95, cambio a x=+52 (fascia D)."""
 import math
 
 import trimesh
 
+from ...core import data
 from ...core.component import Assembly
 from ...core.mesh import cyl_x
 from ...kinematics.phases import external_pair_phase
-from ..components import flywheel, clutch, manual_gearbox, final_drive
-from . import engine_i4
+from ..engine import flywheel, inline4
+from ..transmission import clutch, manual_gearbox, final_drive
 
 TF = trimesh.transformations
 LAYOUT = dict(engine=-180.0, flywheel=-95.0, disc=-78.0, cover=-70.0, bearing=-28.0, gearbox=52.0,
@@ -24,7 +25,7 @@ def build(theta=0.0, gear_engaged=3, with_engine=True):
     tx = lambda x, y=0, z=0: TF.translation_matrix((x, y, z))
     rx = lambda a: TF.rotation_matrix(a, (1, 0, 0))
     if with_engine:
-        asm.add_assembly("engine", engine_i4.build("2zr-fxe", theta=theta), tx(L["engine"]))
+        asm.add_assembly("engine", inline4.build("2zr-fxe", theta=theta), tx(L["engine"]))
     asm.add("flywheel", flywheel.build(), tx(L["flywheel"]) @ rx(theta))
     asm.add("clutch_disc", cl.subset("disc", "clutch.disc"), tx(L["disc"]) @ rx(theta))
     asm.add("clutch_cover", cl.subset("cover", "clutch.cover"), tx(L["cover"]) @ rx(theta))
@@ -33,7 +34,7 @@ def build(theta=0.0, gear_engaged=3, with_engine=True):
     A = gb.info["center_distance"]
     oy, oz = A * math.cos(L["out_dir"]), A * math.sin(L["out_dir"])
     ratios = gb.params
-    pairs = manual_gearbox.data.values("transmissions", gb.params["gearset"])["gears"]
+    pairs = data.values("transmissions", gb.params["gearset"])["gears"]
     out_a = 0.0
     for n in "12345":
         z1, z2 = pairs[n]
@@ -50,7 +51,7 @@ def build(theta=0.0, gear_engaged=3, with_engine=True):
     asm.add("final_pinion", fd.subset("pinion", "final.pinion"), tx(L["gearbox"], oy, oz) @ rx(out_a))
     AF = fd.info["center_distance"]
     dy, dz = oy + AF * math.cos(L["final_dir"]), oz + AF * math.sin(L["final_dir"])
-    z1, z2 = manual_gearbox.data.values("transmissions", fd.params["gearset"])["final"]
+    z1, z2 = data.values("transmissions", fd.params["gearset"])["final"]
     fr = external_pair_phase(L["final_dir"], out_a, z1, z2)
     asm.add("final_ring", fd.subset(["ring", "diff"], "final.ring"), tx(L["gearbox"], dy, dz) @ rx(fr))
     return asm

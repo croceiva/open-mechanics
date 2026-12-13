@@ -3,19 +3,19 @@
 Le misure vengono da data/engines/<id>.json (alesaggio, corsa, passo, biella); tutto ciò che
 non è nei dati usa i valori predefiniti dei componenti.
 
-    from openmech.cad.assemblies import engine_i4
-    asm = engine_i4.build("2zr-fxe", theta=0.6)   # angolo di manovella in radianti
-    asm.export("build/assemblies/engine_i4")
+    from openmech.cad.engine import inline4
+    asm = inline4.build("2zr-fxe", theta=0.6)   # angolo di manovella in radianti
+    asm.export("build/cad/engine/inline4")
 
 Per animare, pose(asm_params, theta) restituisce le matrici di ogni istanza.
 """
 import numpy as np
 import trimesh
 
-from ... import data
+from ...core import data
 from ...core.component import Assembly
 from ...kinematics.crank_slider import piston_position, rod_angle
-from ..components import piston, connecting_rod, crankshaft, engine_block
+from . import piston, connecting_rod, crankshaft, block
 
 TF = trimesh.transformations
 
@@ -51,7 +51,7 @@ def build(engine_id="2zr-fxe", theta=0.0, with_block=True, **over):
     P = pose(p, theta)
     asm.add("crank", crank, P["crank"])
     if with_block:
-        asm.add("block", engine_block.build(bore=p["bore"], pitch=p["pitch"]))
+        asm.add("block", block.build(bore=p["bore"], pitch=p["pitch"]))
     for i in range(4):
         asm.add(f"rod_{i + 1}", rod, P[f"rod_{i + 1}"])
         asm.add(f"piston_{i + 1}", pis, P[f"piston_{i + 1}"])

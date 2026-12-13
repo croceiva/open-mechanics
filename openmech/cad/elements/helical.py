@@ -1,7 +1,7 @@
 """Da profilo 2D a ingranaggio 3D (dente dritto o elicoidale) lungo X."""
 import math
 
-from ..core.mesh import extrude_x
+from ...core.mesh import extrude_x
 
 
 def transverse_module(m, beta_deg=0.0, module_type="transverse"):

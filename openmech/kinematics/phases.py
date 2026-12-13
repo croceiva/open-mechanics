@@ -1,6 +1,6 @@
 """Fasi angolari perché i denti ingranino senza compenetrarsi.
 
-Convenzioni (le stesse dei profili in openmech.gears): angoli da +Y verso +Z, dente 0 ad
+Convenzioni (le stesse dei profili in openmech.cad.elements.involute): angoli da +Y verso +Z, dente 0 ad
 angolo 0. Verificate con il controllo di compenetrazione (0,000 mm² su 24 posizioni).
 """
 import math

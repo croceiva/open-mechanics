@@ -9,9 +9,9 @@ corona del riduttore MG2); MG2 sul sole del riduttore a portatreno fisso; rinvio
 Numeri di denti e regimi da data/transmissions/toyota-p410.json (fascia A); moduli,
 larghezze, layout e macchine elettriche dal blocco "model" dello stesso file (fascia D).
 
-    from openmech.cad.assemblies import ths2_p410
+    from openmech.cad.powertrain import ths2_p410
     asm = ths2_p410.build(theta_engine=0.3, phi_mg1=0.0)
-    asm.export("build/assemblies/ths2_p410")
+    asm.export("build/cad/powertrain/ths2_p410")
 """
 import math
 
@@ -19,12 +19,14 @@ import numpy as np
 import trimesh
 from shapely.geometry import Point
 
-from ... import data
+from ...core import data
 from ...core.component import Assembly, Component, Port
 from ...core.mesh import extrude_x, concat
 from ...kinematics.phases import ring_phase, fixed_carrier_sun_phase, external_pair_phase
-from ..components import planetary_gearset, gear, electric_machine, torsional_damper, shaft
-from . import engine_i4
+from ..elements import gear, shaft
+from ..engine import inline4
+from ..electric import motor_generator
+from ..transmission import planetary, torsional_damper
 
 TF = trimesh.transformations
 G_COUNTER = -2.0     # direzione dell'asse del rinvio attorno all'asse principale (rad)
@@ -39,9 +41,9 @@ def parts():
     m1, m2, mc, mf = mdl["module_psd"], mdl["module_mg2_reducer"], mdl["module_counter"], mdl["module_final"]
     b = mdl["helix_deg"]
     C = {}
-    C["psd"] = planetary_gearset.build(zs=ps["sun"], zp=ps["planet"], zr=ps["ring"], planets=ps["planets"], module=m1,
+    C["psd"] = planetary.build(zs=ps["sun"], zp=ps["planet"], zr=ps["ring"], planets=ps["planets"], module=m1,
                                        center_distance=27 * m1, beta_deg=b)
-    C["msr"] = planetary_gearset.build(zs=rd["sun"], zp=rd["planet"], zr=rd["ring"], planets=4, module=m2, beta_deg=b,
+    C["msr"] = planetary.build(zs=rd["sun"], zp=rd["planet"], zr=rd["ring"], planets=4, module=m2, beta_deg=b,
                                        width_sun=28, width_planet=27, width_ring=28, sun_bore_r=10, planet_bore_r=6,
                                        carrier=dict(plates=(17.0,), plate_t=6, pin_r=5.8, pin_len=40, hole_r=6, inner_r=12, lobe_r=11))
     cg = v["counter_gear_teeth"]
@@ -59,8 +61,8 @@ def parts():
                                "counter_drive": Port((0, 0, 0))},
                               dict(), dict(band="D", groups=dict(compound="ghost"),
                                            note="corona ripartitore a x=-60, rinvio 54 a x=0, corona riduttore a x=+65"))
-    C["mg1"] = electric_machine.build("mg1", **_em(mdl["mg1"]))
-    C["mg2"] = electric_machine.build("mg2", **_em(mdl["mg2"]))
+    C["mg1"] = motor_generator.build("mg1", **_em(mdl["mg1"]))
+    C["mg2"] = motor_generator.build("mg2", **_em(mdl["mg2"]))
     C["damper"] = torsional_damper.build()
     C["meta"] = dict(v=v, mdl=mdl, a_counter=(cg["drive"] + cg["driven"]) / 2 * mc, a_final=(fd["pinion"] + fd["ring"]) / 2 * mf)
     return C
@@ -83,19 +85,19 @@ def build(theta_engine=0.0, phi_mg1=0.0, with_engine=True, C=None):
     tx = lambda x, y=0, z=0: TF.translation_matrix((x, y, z))
     rx = lambda a: TF.rotation_matrix(a, (1, 0, 0))
     if with_engine:
-        asm.add_assembly("engine", engine_i4.build("2zr-fxe", theta=theta_engine), tx(X["engine"]))
+        asm.add_assembly("engine", inline4.build("2zr-fxe", theta=theta_engine), tx(X["engine"]))
     asm.add("damper", C["damper"], tx(X["damper"]) @ rx(theta_engine))
     asm.add("input_shaft", shaft.build("input_shaft", 13, X["psd"] - X["damper"]), tx((X["psd"] + X["damper"]) / 2) @ rx(theta_engine))
     # MG1: statore fisso, rotore sul sole
     asm.add("mg1_stator", C["mg1"].subset(["stator", "windings"], "mg1.stator"), tx(X["mg1"]))
     asm.add("mg1_rotor", C["mg1"].subset(["rotor", "magnets"], "mg1.rotor"), tx(X["mg1"]) @ rx(phi_mg1))
     # ripartitore (la corona è nel composto)
-    planetary_gearset.mount(asm, "psd", C["psd"], tx(X["psd"]), theta_engine, phi_mg1, with_ring=False)
+    planetary.mount(asm, "psd", C["psd"], tx(X["psd"]), theta_engine, phi_mg1, with_ring=False)
     phi_ring = ring_phase(theta_engine, phi_mg1, ps["sun"], ps["planet"], ps["ring"])
     asm.add("compound", C["compound"], tx(X["compound"]) @ rx(phi_ring))
     # riduttore di MG2 a portatreno fisso
     phi_sun2 = fixed_carrier_sun_phase(phi_ring, rd["planet"], rd["ring"], rd["sun"])
-    planetary_gearset.mount(asm, "msr", C["msr"], tx(X["mg2_reducer"]), 0.0, phi_sun2, with_ring=False)
+    planetary.mount(asm, "msr", C["msr"], tx(X["mg2_reducer"]), 0.0, phi_sun2, with_ring=False)
     asm.add("mg2_stator", C["mg2"].subset(["stator", "windings"], "mg2.stator"), tx(X["mg2"]))
     asm.add("mg2_rotor", C["mg2"].subset(["rotor", "magnets"], "mg2.rotor"), tx(X["mg2"]) @ rx(phi_sun2))
     # rinvio e riduzione finale

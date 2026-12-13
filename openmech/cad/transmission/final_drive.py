@@ -4,10 +4,11 @@ import math
 
 from shapely.geometry import Point
 
-from ... import data
+from ...core import data
 from ...core.component import Component, Port
 from ...core.mesh import cyl_x, concat
-from ...gears import ext_gear, gear_mesh
+from ..elements.involute import ext_gear
+from ..elements.helical import gear_mesh
 
 DEFAULTS = dict(module=3.0, beta_deg=20.0, width=30.0, x=-10.0)
 

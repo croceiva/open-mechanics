@@ -1,7 +1,7 @@
 """Frizione monodisco a secco: disco con molle parastrappi, spingidisco con molla a
 diaframma, cuscinetto reggispinta. Asse X.
 
-Parti tutte centrate sull'asse; le quote in x sono quelle del modello del video 01 (disco in
+Parti tutte centrate sull'asse; le quote in x sono quelle del modello del progetto ibrido-toyota (disco in
 x=0). Porte: 'disc' (asse del disco, va sull'albero primario), 'flywheel' (faccia del volano).
 """
 import numpy as np

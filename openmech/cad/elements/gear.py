@@ -4,7 +4,8 @@ Asse X, centrata in x=0, dente 0 ad angolo 0. Porta 'axis'.
 bore_r è il RAGGIO del foro (0 = piena).
 """
 from ...core.component import Component, Port
-from ...gears import ext_gear, gear_mesh, transverse_module
+from .involute import ext_gear
+from .helical import gear_mesh, transverse_module
 
 DEFAULTS = dict(z=30, module=2.0, module_type="transverse", width=20.0, beta_deg=0.0, hand=+1,
                 bore_r=0.0, simplify=0.02, shrink=0.06, layers=6)

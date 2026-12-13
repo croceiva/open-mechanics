@@ -6,7 +6,7 @@ from shapely.geometry import Point
 
 from ...core.component import Component, Port
 from ...core.mesh import extrude_x, concat
-from ...gears import ext_gear
+from ..elements.involute import ext_gear
 
 DEFAULTS = dict(outer_r=138.0, width=22.0, hub_r=30.0, ring_z=110, ring_module=2.5, ring_width=14.0, ring_x=6.0)
 

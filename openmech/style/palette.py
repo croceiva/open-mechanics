@@ -1,4 +1,4 @@
-"""Stile ologramma di open-mechanics (deciso con Federico, dicembre 2026).
+"""Stile ologramma di open-mechanics (deciso dall'editore, dicembre 2026).
 
 Fondo blu notte con alone radiale, linee azzurre, leggero glow e scanline, niente arancione.
 Niente testo sulle tavole tecniche: titoli e numeri vanno in montaggio o a voce.
@@ -24,7 +24,7 @@ GROUP = dict(
     final="#B8C7D6",    # riduzione finale
     battery="#7CF2B8",
 )
-# tre colori dei collegamenti del ripartitore nel video 01
+# tre colori dei collegamenti del ripartitore nel progetto ibrido-toyota
 LINK = dict(engine_carrier="#7CF2B8", mg1_sun="#4FC3FF", ring_mg2_wheels="#B48CFF")
 
 FONTS = Path(__file__).resolve().parent / "fonts"

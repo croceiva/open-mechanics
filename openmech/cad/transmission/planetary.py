@@ -17,7 +17,8 @@ from shapely.ops import unary_union
 from ...core.component import Component, Port
 from ...core.export import cached
 from ...core.mesh import extrude_x, cyl_x
-from ...gears import sun_gear, ext_gear, ring_gear, gear_mesh
+from ..elements.involute import sun_gear, ext_gear, ring_gear
+from ..elements.helical import gear_mesh
 from ...kinematics.phases import planet_phase, ring_phase
 
 TF = trimesh.transformations
