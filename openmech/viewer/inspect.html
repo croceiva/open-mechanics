@@ -25,10 +25,10 @@ body.clean #hud,body.clean #ctl{display:none}
   <label>esploso <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
   <label><input id="pt" type="checkbox"> porte</label>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="om-loader.js"></script>
 <script src="om-style.js"></script>
 <script>
@@ -36,7 +36,7 @@ body.clean #hud,body.clean #ctl{display:none}
 // Legge accanto il manifesto <src senza .glb>.json (porte, gruppi di colore, fonti).
 const q = new URLSearchParams(location.search);
 // errori visibili nella pagina (anche sul telefono), invece dei tre puntini fermi
-function fail(msg) { document.getElementById('nm').textContent = 'Errore: ' + msg; window.INSPECT = Object.assign(window.INSPECT || {}, { error: String(msg) }); }
+function fail(msg) { if (window.INSPECT && INSPECT.error) return; document.getElementById('nm').textContent = 'Errore: ' + msg; window.INSPECT = Object.assign(window.INSPECT || {}, { error: String(msg) }); }
 addEventListener('error', e => fail(e.message));
 addEventListener('unhandledrejection', e => fail(e.reason && e.reason.message || e.reason));
 if (!window.THREE) fail('three.js non caricato (rete o CDN bloccati)');
