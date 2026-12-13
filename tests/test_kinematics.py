@@ -14,7 +14,7 @@ def test_checks():
     for name, c in CHK.items():
         if not isinstance(c, dict):
             continue
-        s = speeds(c["v_kmh"], c["engine_rpm"])
+        s = speeds(c["v_kmh"], c["engine_rpm"], wheel_radius_m=CHK["wheel_radius_m"])
         s = dict(wheel_rpm=s["wheel"], ring_rpm=s["ring"], mg1_rpm=s["mg1"], mg2_rpm=s["mg2"])
         for k, ref in c.items():
             if k in s:

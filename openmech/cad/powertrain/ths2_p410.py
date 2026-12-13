@@ -6,8 +6,9 @@ MG1 sul sole; corona nell'ingranaggio composto (corona ripartitore + dentatura d
 corona del riduttore MG2); MG2 sul sole del riduttore a portatreno fisso; rinvio 55, pignone
 24 e corona 77 verso il differenziale.
 
-Numeri di denti e regimi da data/transmissions/toyota-p410.json (fascia A); moduli,
-larghezze, layout e macchine elettriche dal blocco "model" dello stesso file (fascia D).
+Da data/transmissions/toyota-p410.json: denti, satelliti, ordine dei pezzi, lunghezza totale e
+misure di MG1 e MG2 sono di fascia A (ORNL/TM-2010/253, Toyota EVS24); moduli, elica,
+larghezze dei denti e posizioni assiali esatte vengono dal blocco "model" (fascia D).
 
     from openmech.cad.powertrain import ths2_p410
     asm = ths2_p410.build(theta_engine=0.3, phi_mg1=0.0)
@@ -43,7 +44,7 @@ def parts():
     C = {}
     C["psd"] = planetary.build(zs=ps["sun"], zp=ps["planet"], zr=ps["ring"], planets=ps["planets"], module=m1,
                                        center_distance=27 * m1, beta_deg=b)
-    C["msr"] = planetary.build(zs=rd["sun"], zp=rd["planet"], zr=rd["ring"], planets=4, module=m2, beta_deg=b,
+    C["msr"] = planetary.build(zs=rd["sun"], zp=rd["planet"], zr=rd["ring"], planets=rd["planets"], module=m2, beta_deg=b,
                                        width_sun=28, width_planet=27, width_ring=28, sun_bore_r=10, planet_bore_r=6,
                                        carrier=dict(plates=(17.0,), plate_t=6, pin_r=5.8, pin_len=40, hole_r=6, inner_r=12, lobe_r=11))
     cg = v["counter_gear_teeth"]
@@ -61,16 +62,20 @@ def parts():
                                "counter_drive": Port((0, 0, 0))},
                               dict(), dict(band="D", groups=dict(compound="ghost"),
                                            note="corona ripartitore a x=-60, rinvio 54 a x=0, corona riduttore a x=+65"))
-    C["mg1"] = motor_generator.build("mg1", **_em(mdl["mg1"]))
-    C["mg2"] = motor_generator.build("mg2", **_em(mdl["mg2"]))
+    g1, g2 = v["mg1"], v["mg2"]        # misure ORNL (fascia A); testate, cave e magneti di MG1 fascia D
+    C["mg1"] = motor_generator.build("mg1", stator_od=g1["stator_od"], stator_id=g1["stator_id"], length=g1["stack"],
+                                     rotor_od=g1["rotor_od"], rotor_id=g1["rotor_id"], rotor_stack=None, slots=g1["slots"],
+                                     poles=v["mg1_poles"], slot_depth=mdl["mg1_slot_depth"], slot_opening=mdl["mg1_slot_opening"],
+                                     slot_frac=0.75, endturn_len=mdl["mg1_endturn_mm"], magnet=tuple(mdl["mg1_magnet_mm"]),
+                                     magnet_depth=13.0, magnet_spread=12.5)
+    C["mg2"] = motor_generator.build("mg2", stator_od=g2["stator_od"], stator_id=g2["stator_id"], length=g2["stack"],
+                                     rotor_od=g2["rotor_od"], rotor_id=g2["rotor_id"], rotor_stack=g2["rotor_stack"],
+                                     slots=g2["slots"], poles=v["mg2_poles"], slot_depth=g2["slot_depth"],
+                                     slot_opening=g2["slot_opening"], endturn_len=mdl["mg2_endturn_mm"],
+                                     magnet=tuple(v["mg2_magnet_mm"][1:]), magnet_depth=14.0, magnet_spread=13.0)
     C["damper"] = torsional_damper.build()
     C["meta"] = dict(v=v, mdl=mdl, a_counter=(cg["drive"] + cg["driven"]) / 2 * mc, a_final=(fd["pinion"] + fd["ring"]) / 2 * mf)
     return C
-
-
-def _em(m):
-    return dict(stator_od=m["stator_od"], stator_id=m["stator_id"], slots=m["slots"], length=m["length"],
-                rotor_od=m["rotor_od"], rotor_id=m["rotor_id"], poles=m["poles"])
 
 
 def build(theta_engine=0.0, phi_mg1=0.0, with_engine=True, C=None):

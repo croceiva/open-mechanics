@@ -7,4 +7,5 @@ __pycache__/
 node_modules/
 # copie dei modelli accanto alle pagine 3D dei progetti (l'originale è in build/)
 projects/*/3d/*.gz.txt
+projects/*/3d/ths.json
 package-lock.json

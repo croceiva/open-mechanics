@@ -131,10 +131,13 @@ svg.lever{width:100%;height:220px;display:block;margin-top:8px}
 <script>
 {
 // ---------- dati (P410, Prius 2010) ----------
-const Z={s:30,p:23,r:78,s2:22,p2:18,r2:58,cd:54,cv:55,fp:24,fr:77};
+// numeri da data/, scritti da models.py in ths.json accanto alla pagina: niente costanti a mano
+const N=(()=>{const r=new XMLHttpRequest();r.open('GET','ths.json',false);r.send();
+  if(r.status!==200)throw new Error('manca ths.json: lancia projects/ibrido-toyota/models.py');return JSON.parse(r.responseText);})();
+const Z=N.Z;
 const FD=(Z.cv/Z.cd)*(Z.fr/Z.fp);          // 3.267
-const RW=0.31;                              // raggio ruota, m
-const MG2MAX=13900;
+const RW=N.wheel_radius_m;                              // raggio ruota, m
+const MG2MAX=N.mg2_max_rpm;
 const C={steel:0x8AA6C6,az:0x4FC3FF,white:0xE6F2FF,ind:0x8F9BFF,mute:0x5C7390};
 
 // ---------- cinematica ----------
@@ -176,13 +179,13 @@ const M={
  glowE:new THREE.LineBasicMaterial({color:0x4FC3FF,transparent:true,opacity:.28,blending:THREE.AdditiveBlending})
 };
 // posizioni assiali (mm) e offset per la vista esplosa
-const X={eng:-180,damp:-100,mg1:-10,psd:90,comp:150,msr:215,mg2:320};
+const X=N.X;
 const EXP={eng:-170,damp:-120,mg1:-65,psd:0,comp:0,msr:55,mg2:140};
 const parts={};function part(k){const g=new THREE.Group();g.position.x=X[k];world.add(g);parts[k]=g;return g;}
-const BORE=80.5,STROKE=88.3,RC=STROKE/2,ROD=142,PITCH=87.5;
+const BORE=N.engine.bore,STROKE=N.engine.stroke,RC=STROKE/2,ROD=N.engine.rod,PITCH=N.engine.pitch;
 const cx=[0,1,2,3].map(i=>(i-3)*PITCH),throws=[0,Math.PI,Math.PI,0];
 const FIRE=[0,3*Math.PI,Math.PI,2*Math.PI];  // 1-3-4-2
-const m1=2.2,a1=27*m1,m2=2.0,a2=(22+18)/2*m2,mc=3.9,mf=4.2;
+const m1=N.m1,a1=N.a1,m2=N.m2,a2=N.a2,mc=N.mc,mf=N.mf;
 const d1=(Z.cd+Z.cv)/2*mc,g1=-2.0,d2=(Z.fp+Z.fr)/2*mf,g2=-2.2;
 const cAx=new THREE.Vector3(X.comp,d1*Math.cos(g1),d1*Math.sin(g1));
 const FX=X.comp+150;
@@ -218,12 +221,12 @@ function build(G){
   // ripartitore
   const psd=part('psd');
   A.sun=put('sun',M.steel,psd);A.carrier=put('carrier',M.steelD,psd);
-  A.pins=[0,1,2,3].map(i=>({m:put('pin',M.steel,psd),th:i*Math.PI/2}));
+  A.pins=[...Array(N.planets).keys()].map(i=>({m:put('pin',M.steel,psd),th:i*2*Math.PI/N.planets}));
   // composto
   const comp=part('comp');A.comp=put('comp',M.compM,comp);A.comp.renderOrder=1;
   // riduttore + MG2
   const msr=part('msr');A.sun2=put('sun2',M.steel,msr);put('carrier2',M.steelD,msr);
-  A.pins2=[0,1,2,3].map(i=>{const t=i*Math.PI/2,m=put('pin2',M.steel,msr,new THREE.Vector3(0,a2*Math.cos(t),a2*Math.sin(t)));return {m,th:t};});
+  A.pins2=[...Array(N.planets2).keys()].map(i=>{const t=i*2*Math.PI/N.planets2,m=put('pin2',M.steel,msr,new THREE.Vector3(0,a2*Math.cos(t),a2*Math.sin(t)));return {m,th:t};});
   const g2p=part('mg2');put('mg2_stator',M.lam,g2p);put('mg2_wind',M.cu,g2p);
   A.mg2=new THREE.Group();g2p.add(A.mg2);A.mg2.add(put('mg2_rotor',M.rotor,A.mg2));A.mg2.add(put('mg2_mag',M.mag,A.mg2));
   const s2=shaftMesh(10,X.mg2-X.msr,M.shaft);s2.position.x=-(X.mg2-X.msr)/2;A.mg2.add(s2);

@@ -3,7 +3,8 @@
  "name": "Toyota Prius terza generazione (2009-2015)",
  "engine": "2zr-fxe", "transmission": "toyota-p410",
  "values": {
-  "wheel_radius_m": {"v": 0.31, "band": "D", "src": [], "note": "raggio sotto carico arrotondato, usato per tutta la cinematica"}
+  "tire": {"v": "195/65R15", "band": "B", "src": ["tiresize-prius-2010"]},
+  "wheel_radius_m": {"v": 0.317, "band": "B", "src": ["tiresize-prius-2010"], "note": "raggio di rotolamento: 1609,3 m / 808 giri per miglio / 2π; a vuoto 0,3173 m da 195/65R15"}
  },
  "history": {
   "g21": {"v": "progetto G21 dall'estate 1993, avvio ufficiale febbraio 1994; a novembre 1994 si chiede che sia ibrida con consumi dimezzati", "band": "A", "src": ["toyota-g21"]},

@@ -6,8 +6,11 @@ Uscite in build/ibrido-toyota/ (fuori da git, si rigenerano in ~15 s):
 - parts.gz.txt  ibrido P410 + motore, nodi con i nomi che le pagine 3D si aspettano
 - conv.gz.txt   auto "normale": volano, frizione, cambio a 5 marce, differenziale
 - gears.pkl     profili 2D degli ingranaggi, per le scene 2D (2d/comune.py)
-I .gz.txt sono copiati anche in 3d/, accanto alle pagine che li caricano.
+- ths.json      numeri che le pagine 3D usano per montare e animare: denti, moduli, interassi,
+                satelliti, posizioni assiali, raggio ruota, motore (tutti da data/)
+I .gz.txt e ths.json sono copiati anche in 3d/, accanto alle pagine che li caricano.
 """
+import json
 import pickle
 import shutil
 import sys
@@ -19,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
+from openmech.core import data                                # noqa: E402
 from openmech.core.component import shade, write_glb          # noqa: E402
 from openmech.core.export import glb_to_gztxt                  # noqa: E402
 from openmech.cad.elements.involute import ext_gear            # noqa: E402
@@ -95,10 +99,30 @@ def gears_pkl(C):
     (OUT / "gears.pkl").write_bytes(pickle.dumps(D))
 
 
+def page_numbers(C):
+    """Un solo posto per i numeri delle pagine 3D: niente costanti scritte a mano nell'HTML."""
+    v, mdl = C["meta"]["v"], C["meta"]["mdl"]
+    ps, rd, cg, fd = v["psd_teeth"], v["mg2_reducer_teeth"], v["counter_gear_teeth"], v["final_drive_teeth"]
+    X = mdl["layout_x_mm"]
+    e = inline4.params_from_data("2zr-fxe")
+    N = dict(
+        Z=dict(s=ps["sun"], p=ps["planet"], r=ps["ring"], s2=rd["sun"], p2=rd["planet"], r2=rd["ring"],
+               cd=cg["drive"], cv=cg["driven"], fp=fd["pinion"], fr=fd["ring"]),
+        planets=ps["planets"], planets2=rd["planets"],
+        m1=mdl["module_psd"], a1=C["psd"].params["center_distance"], m2=mdl["module_mg2_reducer"],
+        a2=C["msr"].params["center_distance"], mc=mdl["module_counter"], mf=mdl["module_final"],
+        X=dict(eng=X["engine"], damp=X["damper"], mg1=X["mg1"], psd=X["psd"], comp=X["compound"], msr=X["mg2_reducer"], mg2=X["mg2"]),
+        wheel_radius_m=data.values("vehicles", "prius-gen3")["wheel_radius_m"], mg2_max_rpm=v["mg2_max_rpm"],
+        engine=dict(bore=e["bore"], stroke=e["stroke"], rod=e["rod"], pitch=e["pitch"]))
+    f = OUT / "ths.json"
+    f.write_text(json.dumps(N, indent=1))
+    return f
+
+
 if __name__ == "__main__":
     a, C = hybrid()
     b = conventional()
     gears_pkl(C)
-    for f in (a, b):
+    for f in (a, b, page_numbers(C)):
         shutil.copy(f, HERE / "3d" / f.name)
     print("ok:", OUT)

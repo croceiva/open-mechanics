@@ -3,7 +3,9 @@ avvolgimenti, rotore con magneti a V.
 
 Asse X, centrata in x=0. Parti: stator, windings (fissi), rotor, magnets (rotanti).
 Porte: 'axis' (asse del rotore), 'drive' e 'rear' (facce del rotore).
-Valori predefiniti: MG1 del modello Prius (misure plausibili, fascia D).
+`length` è il pacco statorico; le testate degli avvolgimenti sporgono di `endturn_len` per lato.
+Le cave hanno l'apertura `slot_opening` al traferro e si allargano fino a `slot_frac` del passo.
+Valori predefiniti: MG2 della Prius 2010 (ORNL/TM-2010/253, tab. 2.7); magneti e testate fascia D.
 """
 import numpy as np
 import trimesh
@@ -14,28 +16,34 @@ from shapely.ops import unary_union
 from ...core.component import Component, Port
 from ...core.mesh import helical_mesh
 
-DEFAULTS = dict(stator_od=190.0, stator_id=116.0, slots=48, length=42.0, rotor_od=114.0, rotor_id=40.0, poles=8,
-                slot_depth=18.0, endturn_thick=16.0, magnet=(18.0, 4.4), magnet_v=0.45, magnet_depth=16.0, magnet_spread=12.0)
+DEFAULTS = dict(stator_od=264.0, stator_id=161.9, slots=48, length=50.8, rotor_od=160.4, rotor_id=51.0, rotor_stack=50.2, poles=8,
+                slot_depth=30.9, slot_opening=1.88, slot_frac=0.5, endturn_len=18.0, endturn_thick=16.0,
+                magnet=(17.88, 7.16), magnet_v=0.45, magnet_depth=16.0, magnet_spread=12.0)
 
 
 def build(name="motor_generator", **kw):
     p = {**DEFAULTS, **kw}
     ro, ri, L = p["stator_od"] / 2, p["stator_id"] / 2, p["length"]
     g = Point(0, 0).buffer(ro, quad_segs=96).difference(Point(0, 0).buffer(ri, quad_segs=96))
+    d, o = p["slot_depth"], p["slot_opening"] / 2
+    w = p["slot_frac"] * np.pi * (ri + d) / p["slots"]           # mezza larghezza in fondo alla cava
+    neck = min(2.0, d / 10)
     for k in range(p["slots"]):
-        sl = Polygon([(ri - 1, -2.2), (ri + p["slot_depth"], -3.6), (ri + p["slot_depth"], 3.6), (ri - 1, 2.2)])
+        sl = Polygon([(ri - 1, -o), (ri + neck, -o), (ri + 2 * neck, -0.7 * w), (ri + d, -w),
+                      (ri + d, w), (ri + 2 * neck, 0.7 * w), (ri + neck, o), (ri - 1, o)])
         g = g.difference(affinity.rotate(sl, 2 * np.pi * k / p["slots"], origin=(0, 0), use_radians=True))
     stator = helical_mesh(g, L, 0, layers=1)
 
     def endturn(rm, thick, side):
-        prof = [(rm - thick / 2, 0), (rm + thick / 2, 0), (rm + thick / 2, 10), (rm, 18), (rm - thick / 2, 10)]
+        e = p["endturn_len"]
+        prof = [(rm - thick / 2, 0), (rm + thick / 2, 0), (rm + thick / 2, 0.55 * e), (rm, e), (rm - thick / 2, 0.55 * e)]
         m = trimesh.creation.revolve(np.array(prof), sections=96)
         m.apply_transform(trimesh.transformations.rotation_matrix(side * np.pi / 2, (0, 1, 0)))
         m.apply_translation((side * L / 2, 0, 0))
         return m
-    windings = trimesh.util.concatenate([endturn(ri + 11, p["endturn_thick"], s) for s in (1, -1)])
+    windings = trimesh.util.concatenate([endturn(ri + d / 2, min(p["endturn_thick"], 0.8 * d), s) for s in (1, -1)])
 
-    rro, rri, Lr = p["rotor_od"] / 2, p["rotor_id"] / 2, L - 2
+    rro, rri, Lr = p["rotor_od"] / 2, p["rotor_id"] / 2, p["rotor_stack"] or L - 2
     g = Point(0, 0).buffer(rro, quad_segs=96).difference(Point(0, 0).buffer(rri, quad_segs=48))
     mags = []
     mw, mt = p["magnet"]
@@ -54,6 +62,6 @@ def build(name="motor_generator", **kw):
     ports = {"axis": Port((0, 0, 0), (1, 0, 0), (0, 1, 0), "shaft", "asse del rotore"),
              "drive": Port((Lr / 2, 0, 0), (1, 0, 0), (0, 1, 0), "face"),
              "rear": Port((-Lr / 2, 0, 0), (-1, 0, 0), (0, 1, 0), "face")}
-    info = dict(band="D", groups=dict(stator="lam", windings="cu", rotor="rotor", magnets="mag"),
+    info = dict(band="A (statore e rotore, Prius 2010), D (magneti di MG1, testate)", groups=dict(stator="lam", windings="cu", rotor="rotor", magnets="mag"),
                 moving=["rotor", "magnets"], fixed=["stator", "windings"])
     return Component(name, parts, ports, p, info)

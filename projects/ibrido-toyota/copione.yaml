@@ -284,7 +284,7 @@ sequenze:
     motore sarebbe costretto a girare insieme alle ruote. Noi invece lo vogliamo spento e fermo. La soluzione
     è lasciare MG1 libero. La leva ruota intorno al punto del motore, che resta a zero, e MG1 gira all'indietro,
     a vuoto, più di due volte e mezza più veloce della corona. A cinquanta all'ora la corona fa circa
-    millequattrocento giri, MG1 meno tremilaseicento. MG1 non spinge e non frena: gira e basta.
+    milletrecentosettanta giri, MG1 meno tremilacinquecentocinquanta. MG1 non spinge e non frena: gira e basta.
   inquadrature:
   - vista: 2D
     azione: >-
@@ -297,7 +297,7 @@ sequenze:
     etichetta: MG1 = −2,6 × corona
   - vista: 3D
     azione: Vista 3D con i contagiri a 50 km/h.
-    etichetta: 50 km/h · MG1 −3.635
+    etichetta: 50 km/h · MG1 −3.555
   note: 'Da fare: la leva fantasma del caso con MG1 bloccato.'
 - capitolo: I modi di funzionamento
   titolo: Retromarcia
@@ -331,7 +331,7 @@ sequenze:
   inquadrature:
   - vista: 2D
     azione: 'La velocità sale: il punto di MG1 scende sempre di più.'
-    etichetta: 74 km/h · MG1 −5.380
+    etichetta: 74 km/h · MG1 −5.261
   - vista: 2D
     azione: >-
       Il motore viene messo in rotazione: il punto del motore sale e MG1 risale verso lo zero.
@@ -360,7 +360,7 @@ sequenze:
   - vista: 2D
     azione: >-
       Crociera: MG1 vicino allo zero, quasi tutta la potenza passa dagli ingranaggi.
-    etichetta: 90 km/h · motore 1.600 · MG1 −783
+    etichetta: 90 km/h · motore 1.600 · MG1 −638
   - vista: 2D
     azione: >-
       Si preme l'acceleratore: il punto del motore sale, la corona resta ferma alla stessa velocità.

@@ -49,13 +49,13 @@ Gli strati vanno dal basso verso l'alto: ogni strato usa solo quelli sotto.
 
 | Pezzo | Cosa è | Porte | Fascia |
 |---|---|---|---|
-| `motor_generator` | macchina a magneti interni: statore a cave, avvolgimenti, rotore con magneti a V | `axis`, `drive`, `rear` | D |
+| `motor_generator` | macchina a magneti interni: statore a cave, avvolgimenti, rotore con magneti a V | `axis`, `drive`, `rear` | misure di MG1/MG2 Prius 2010 A, testate e magneti di MG1 D |
 
 ## 3 · `powertrain/` — gruppi completi
 
 | Assieme | Cosa monta |
 |---|---|
-| `ths2_p410` | Toyota THS-II P410: `engine/inline4`, smorzatore, MG1, ripartitore, ingranaggio composto, riduttore di MG2, MG2, rinvio, finale; fasi degli ingranaggi coerenti |
+| `ths2_p410` | Toyota THS-II P410: `engine/inline4`, smorzatore, MG1, ripartitore, ingranaggio composto, riduttore di MG2 (5 satelliti), MG2, rinvio, finale; fasi coerenti. Denti, ordine, lunghezza totale e motori elettrici da fonti (A), moduli e posizioni esatte D: dettaglio in `projects/ibrido-toyota/metodo.md` |
 | `manual_5sp` | auto "normale": `engine/inline4`, volano, frizione, cambio 5 marce, differenziale; marcia a scelta |
 
 ## Aggiungere un pezzo

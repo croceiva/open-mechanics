@@ -10,6 +10,7 @@ Un file JSON per oggetto (motore, trasmissione, veicolo). Ogni valore ha questa 
 - `band`: **A** fonte primaria (costruttore, laboratori pubblici); **B** fonti secondarie
   coerenti tra loro; **C** da calibrare con misure (es. log OBD2); **D** illustrativo o plausibile.
 - `src`: id delle fonti in `sources.json`. Vuoto quando il valore è calcolato o scelto da noi.
+- `page` (facoltativo): dove si trova il numero nella fonte (pagina, tabella, sezione).
 - `verify: true` (facoltativo): il valore va ancora confermato con una fonte migliore; finché
   c'è, nei video si dice che è da verificare.
 

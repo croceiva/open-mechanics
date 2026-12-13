@@ -1,8 +1,8 @@
 {
  "_readme": "Registro delle fonti. Ogni dato in data/ cita uno o più id di questo file.",
- "toyota-evs24": {"title": "Toyota, Development of the hybrid system for the third-generation Prius (EVS24, 2009)", "url": "https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf", "kind": "primaria"},
- "ornl-2010-prius": {"title": "ORNL, Evaluation of the 2010 Toyota Prius Hybrid Synergy Drive System, ORNL/TM-2010/253", "url": null, "kind": "primaria"},
- "ornl-2004-prius": {"title": "ORNL, report sul sistema della Prius 2004 (conteggio denti della generazione precedente)", "url": null, "kind": "primaria"},
+ "toyota-evs24": {"title": "Toyota (Kimura e altri), Development of a new hybrid transmission for the third-generation Prius, EVS24, 2009", "url": "https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf", "kind": "primaria"},
+ "ornl-2010-prius": {"title": "ORNL, Evaluation of the 2010 Toyota Prius Hybrid Synergy Drive System, ORNL/TM-2010/253 (Burress e altri, 2011)", "url": "https://info.ornl.gov/sites/publications/files/Pub26762.pdf", "doi": "10.2172/1007833", "kind": "primaria"},
+ "ornl-2004-prius": {"title": "ORNL, Evaluation of 2004 Toyota Prius Hybrid Electric Drive System, ORNL/TM-2004/247", "url": "https://www.osti.gov/servlets/purl/921783", "kind": "primaria"},
  "sae-2009-01-1061": {"title": "SAE 2009-01-1061, sviluppo del motore 2ZR-FXE (Atkinson, EGR raffreddato, pompa acqua elettrica)", "url": null, "kind": "primaria"},
  "sae-2012-01-0623": {"title": "SAE 2012-01-0623, transaxle P510 (Yaris/Aqua). A pagamento: NON letto", "url": null, "kind": "primaria, non consultata"},
  "toyota-2zr-fxe": {"title": "Dati Toyota del motore 2ZR-FXE (alesaggio, corsa, rapporto di compressione, coppia e potenza)", "url": null, "kind": "primaria/secondaria"},
@@ -13,5 +13,7 @@
  "ethw-trw": {"title": "ETHW, storia della trasmissione elettromeccanica TRW", "url": null, "kind": "secondaria"},
  "us-2817322": {"title": "Brevetto US 2.817.322 (Miller, 1957)", "url": "https://patents.google.com/patent/US2817322A", "kind": "primaria"},
  "toyota-g21": {"title": "Toyota, storia del progetto G21 e della Prius (75 Years of Toyota)", "url": null, "kind": "primaria"},
- "forum-priuschat": {"title": "Forum di proprietari (PriusChat e simili): avvio obbligato ~46 mph, modalità B, retromarcia", "url": null, "kind": "forum"}
+ "forum-priuschat": {"title": "PriusChat, discussioni dei proprietari: denti della P410 (2009), avvio obbligato ~46 mph, modalità B, retromarcia", "url": "https://priuschat.com/goto/post?id=839395", "kind": "forum"},
+ "ornl-2013-gearing": {"title": "ORNL, Traction Drive and Gearing Design Comparisons for Multiple Manufacturers and Models, ORNL/TM-2013/482 (Ayers, 2013)", "url": "https://info.ornl.gov/sites/publications/files/Pub46325.pdf", "kind": "primaria"},
+ "tiresize-prius-2010": {"title": "Tiresize.com, Toyota Prius 2010: pneumatico 195/65R15, 808 giri/miglio", "url": "https://tiresize.com/tires/Toyota/Prius/2010/Three/", "kind": "secondaria"}
 }

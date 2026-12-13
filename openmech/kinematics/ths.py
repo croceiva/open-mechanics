@@ -13,9 +13,10 @@ from ..core import data
 from .planetary import willis
 
 
-def speeds(v_kmh, engine_rpm, transmission="toyota-p410", vehicle="prius-gen3"):
+def speeds(v_kmh, engine_rpm, transmission="toyota-p410", vehicle="prius-gen3", wheel_radius_m=None):
+    """wheel_radius_m sostituisce il raggio del veicolo (es. per i casi verificati a mano)."""
     t = data.values("transmissions", transmission)
-    rw = data.values("vehicles", vehicle)["wheel_radius_m"]
+    rw = wheel_radius_m or data.values("vehicles", vehicle)["wheel_radius_m"]
     ps, rd, cg, fd = t["psd_teeth"], t["mg2_reducer_teeth"], t["counter_gear_teeth"], t["final_drive_teeth"]
     wheel = v_kmh / 3.6 / rw / (2 * math.pi) * 60
     ratio = (cg["driven"] / cg["drive"]) * (fd["ring"] / fd["pinion"])   # corona -> ruote
