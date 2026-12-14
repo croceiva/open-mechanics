@@ -16,7 +16,7 @@ for i,(yr,name,sub) in enumerate(ev):
     s+=T(x,y-30,40,str(yr),'#E6F2FF','middle','SG')+T(x,y+6,22,name,'#4FC3FF','middle','JB')+T(x,y+34,16,sub,'#8FA5BE','middle','JB')
 open(OUT/"storia_lunga.html","w").write(page(s))
 # ---------- linea del tempo dalla TRW in poi
-ev=[(1971,"TRW","brevetto US 3.566.717"),(1994,"Toyota G21","obiettivo: ibrida"),(1997,"Prius","THS, primo ibrido di serie"),(2004,"THS-II","tensione più alta"),(2009,"Prius 3","riduttore per MG2"),(2012,"Yaris Hybrid","la prima utilitaria full hybrid in Europa")]
+ev=[(1971,"TRW","brevetto US 3.566.717"),(1994,"Toyota G21","obiettivo: ibrida"),(1997,"Prius","THS, primo ibrido di serie"),(2004,"THS-II","tensione più alta"),(2009,"Prius 3","riduttore per MG2"),(2012,"Yaris Hybrid","stesso schema, più compatto")]
 s=f'<line x1="140" y1="560" x2="1780" y2="560" stroke="#4FC3FF" stroke-opacity=".5" stroke-width="2"/>'
 for i,(yr,name,sub) in enumerate(ev):
     x=230+i*292; up=i%2==0; y=420 if up else 700
